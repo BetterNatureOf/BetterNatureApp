@@ -99,7 +99,8 @@
   accentWords('#heroSub', /\bnative forests\b|\bwaterways\b|\bfood\b/gi, word => 'hero__cause hero__cause--' + ({food:'food','native forests':'forest',waterways:'water'}[word]));
 
   const heroCta1 = $('#heroCta1');
-  heroCta1.innerHTML = 'Find your chapter <span aria-hidden="true">↗</span>';
+  heroCta1.innerHTML = 'Explore <span aria-hidden="true">↗</span>';
+  heroCta1.setAttribute('aria-label','Explore chapters');
   heroCta1.href = '#chapters';
 
   // Ticker (duplicate for seamless loop)
@@ -124,7 +125,7 @@
   set('#impactEyebrow', C.impact.eyebrow);
   set('#impactTitle', C.impact.title);
   setHTML('#impactGrid', C.impact.stats.map(s => `
-    <div class="stat reveal">
+    <div class="stat reveal" tabindex="0">
       <div class="stat__value">${s.value}</div>
       <div class="stat__label">${s.label}</div>
       <div class="stat__sub">${s.sublabel}</div>
@@ -162,7 +163,7 @@
       ? `<a href="${appUrl('')}" class="btn btn--forest">${p.cta.text || 'Learn more'}</a>`
       : '';
     return `
-    <div id="program-${key}" class="program reveal ${i % 2 === 1 ? 'program--reverse' : ''}" data-program="${key}">
+    <div id="program-${key}" class="program reveal " data-program="${key}">
       <div class="program__inner">
         <div class="program__code">${code}</div>
         <h3 class="program__title">${title}</h3>
@@ -691,26 +692,31 @@
       </div>
       <div class="join__foot">
         <details class="join__qrDisclosure" data-mobile-disclosure open><summary>Show the app QR code <span aria-hidden="true">⌄</span></summary><span class="join__qr-wrap"><img class="join__qr" src="images/app-qr.svg" alt="QR code that opens the BetterNature app" width="200" height="200" loading="lazy" /><img class="join__qr-brand" src="logo.png" alt="" aria-hidden="true" width="36" height="36" /></span></details>
-        <p><strong>Take Better Nature with you.</strong><br><span class="join__copy--desktop">Scan to open the app on your phone${stores ? `, or get it on ${stores}` : ''}.</span><span class="join__copy--mobile">Open the app or share it with a friend.</span> Already a member? <a href="${appUrl(APP_ROUTES.login)}">Sign in</a><br><a class="btn btn--forest join__open" href="${appUrl('')}">Open the app ↗</a><button type="button" class="share-app" id="shareApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M5 13v7h14v-7" stroke-linecap="round" stroke-linejoin="round"/></svg> Share app link</button><span class="share-status" id="shareStatus" role="status"></span></p>
+        <p><strong>Take Better Nature with you.</strong><br><span class="join__copy--desktop">Scan to open the app on your phone${stores ? `, or get it on ${stores}` : ''}.</span><span class="join__copy--mobile">Open the app or share it with a friend.</span> Already a member? <a href="${appUrl(APP_ROUTES.login)}">Sign in</a><br><a class="btn btn--forest join__open" href="${appUrl('')}">Open the app ↗</a><button type="button" class="share-app" id="shareApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M5 13v7h14v-7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-share-label>Share app link</span></button><span class="share-status" id="shareStatus" role="status"></span></p>
       </div>
     `);
   }
 
+  document.documentElement.dataset.contentReady = 'true';
   window.dispatchEvent(new Event('bn:content-ready'));
 
   const shareApp = $('#shareApp');
   shareApp?.addEventListener('click', async () => {
     const url = `${APP_BASE}/`;
     const status = $('#shareStatus');
+    const label = shareApp.querySelector('[data-share-label]');
+    shareApp.disabled = true; shareApp.setAttribute('aria-busy','true');
+    label.textContent = 'Sharing…';
     try {
-      if (navigator.share) { await navigator.share({title:'Better Nature', url}); status.textContent = ''; }
-      else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url); status.textContent = 'Link copied'; }
+      if (navigator.share) { await navigator.share({title:'Better Nature', url}); status.textContent = 'App link shared'; label.textContent = 'Shared'; }
+      else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url); status.textContent = 'Link copied'; label.textContent = 'Link copied'; }
       else throw new Error('Clipboard unavailable');
     } catch (error) {
+      label.textContent = 'Share app link';
       if (error.name === 'AbortError') return;
       status.replaceChildren();
       const input = document.createElement('input'); input.readOnly = true; input.value = url; input.setAttribute('aria-label','App link to copy'); status.append(input); input.focus(); input.select();
-    }
+    } finally { shareApp.disabled = false; shareApp.removeAttribute('aria-busy'); }
   });
 
   // ── FOOTER ──────────────────────────────────────────────────────────

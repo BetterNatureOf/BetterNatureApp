@@ -1,0 +1,27 @@
+/* A trace around the actual circular blossom mark, then its original full color. */
+.site-loader{display:none;}
+html.is-loading .site-loader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#f2eee3;color:#193023;opacity:1;transition:opacity 220ms ease-out;}
+:root[data-theme=dark].is-loading .site-loader{background:#14291f;color:#edf2e6;}
+html.is-loading body{overflow:hidden;}
+.site-loader__identity{display:grid;justify-items:center;gap:22px;transform:translateY(-12px);}
+.site-loader__mark{width:112px;height:112px;overflow:visible;}
+.site-loader__ghost{opacity:.16;filter:grayscale(1);}
+.site-loader__fill{opacity:0;transition:opacity 240ms ease-out;}
+.site-loader__track{fill:none;stroke:currentColor;stroke-width:.65;opacity:.16;}
+.site-loader__trace{fill:none;stroke:#de7d9f;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:24 76;animation:blossom-trace 1.65s linear infinite;}
+.site-loader__name{font:500 15px/1.4 Inter,system-ui,sans-serif;letter-spacing:-.02em;}
+.site-loader.is-ready .site-loader__fill{opacity:1;}
+.site-loader.is-ready .site-loader__trace{animation:none;stroke-dasharray:100 0;}
+html.is-loading .site-loader.is-leaving{opacity:0;pointer-events:none;}
+@keyframes blossom-trace{to{stroke-dashoffset:-100;}}
+@media(prefers-reduced-motion:reduce){.site-loader__trace{animation:none;stroke-dasharray:100 0;}.site-loader__fill{opacity:1;transition:none;}html.is-loading .site-loader{transition:none;}}
+/* The original trunk and branch contours are traced, not a substitute tree icon. */
+.site-loader__mark{width:144px;height:144px;}
+.site-loader__identity{gap:24px;}
+.site-loader__name{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.045em;-webkit-font-smoothing:antialiased;}
+.site-loader__ghost{opacity:.1;}
+.site-loader__tree{fill:none;stroke:currentColor;stroke-width:.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:tree-outline 1.45s cubic-bezier(.4,0,.2,1) var(--tree-delay,0s) forwards;}
+.site-loader.is-ready .site-loader__tree{stroke-dashoffset:0;opacity:.12;transition:opacity 240ms ease-out;}
+@keyframes tree-outline{to{stroke-dashoffset:0;}}
+@media(prefers-reduced-motion:reduce){.site-loader__tree{animation:none;stroke-dashoffset:0;opacity:.12;}}
+.site-loader__name{font-size:30px;letter-spacing:-.05em;color:var(--accent,#245339);}

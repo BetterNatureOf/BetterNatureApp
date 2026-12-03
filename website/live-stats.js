@@ -25,7 +25,7 @@ function repaintImpactGrid(stats) {
   const grid = document.getElementById('impactGrid');
   if (!grid) return;
   grid.innerHTML = stats.map(s => `
-    <div class="stat reveal">
+    <div class="stat reveal" tabindex="0">
       <div class="stat__value">${s.value}</div>
       <div class="stat__label">${s.label}</div>
       <div class="stat__sub">${s.sublabel}</div>

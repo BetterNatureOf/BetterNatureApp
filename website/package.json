@@ -13,7 +13,13 @@
     "test:ratios": "node scripts/verify-ratios.cjs",
     "test:menu": "node scripts/verify-menu.cjs",
     "test:mobile": "node scripts/verify-mobile-layout.cjs",
-    "test:instagram": "node scripts/verify-instagram.cjs"
+    "test:instagram": "node scripts/verify-instagram.cjs",
+    "test:botanical": "node scripts/verify-botanical.cjs",
+    "test:loader": "node scripts/verify-loader.cjs",
+    "test:navbar": "node scripts/verify-navbar-expansion.cjs",
+    "test:interaction": "node scripts/verify-theme-impact-cursor.cjs",
+    "test:mobile-tactile": "node scripts/verify-mobile-tactile.cjs",
+    "test:reveal-mask": "node scripts/verify-reveal-mask.cjs"
   },
   "dependencies": {
     "animejs": "4.2.2",
