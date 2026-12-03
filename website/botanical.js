@@ -4,6 +4,17 @@
   const scene = hero?.querySelector('[data-hover-reveal]');
   const alternate = scene?.querySelector('[data-reveal-image]');
   if (!hero || !scene || !alternate) return;
+  // Limit foreground foliage to a small, responsive overlap at the type edge.
+  const headline = hero.querySelector('.hero__h1');
+  const alignFoliage = () => {
+    if (!headline) return;
+    scene.style.setProperty('--foliage-edge', `${headline.getBoundingClientRect().bottom - scene.getBoundingClientRect().top - 9}px`);
+  };
+  const foliageObserver = new ResizeObserver(alignFoliage);
+  foliageObserver.observe(hero); foliageObserver.observe(scene);
+  if (headline) foliageObserver.observe(headline);
+  document.fonts.ready.then(alignFoliage);
+  alignFoliage();
   const fine = matchMedia('(hover:hover) and (pointer:fine)');
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
   const forced = matchMedia('(forced-colors:active)');
