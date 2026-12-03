@@ -19,7 +19,9 @@
     "test:navbar": "node scripts/verify-navbar-expansion.cjs",
     "test:interaction": "node scripts/verify-theme-impact-cursor.cjs",
     "test:mobile-tactile": "node scripts/verify-mobile-tactile.cjs",
-    "test:reveal-mask": "node scripts/verify-reveal-mask.cjs"
+    "test:reveal-mask": "node scripts/verify-reveal-mask.cjs",
+    "test:appearance-press": "node scripts/verify-appearance-press.cjs",
+    "test:pointer-morph": "node scripts/verify-pointer-morph.cjs"
   },
   "dependencies": {
     "animejs": "4.2.2",

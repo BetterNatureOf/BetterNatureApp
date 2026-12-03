@@ -394,3 +394,13 @@ main .btn:active,.nav .nav__ctas>.btn:active,.share-app:active,.donation-open:ac
 
 /* The lens radius is already eased by the reveal controller; keep its outline exact. */
 .bn-pointer.is-reveal{transition:opacity 100ms ease,background-color 120ms ease!important;}
+
+/* Geometry is animated together in pointer.js; independent size transitions
+   would leave the outline behind when moving between adjacent controls. */
+.bn-pointer{transition:opacity 100ms ease,background-color 120ms ease,border-color 120ms ease!important;}
+
+/* Only the last few pixels of the headline meet the foreground leaves. */
+@media(min-width:768px){
+.hero.hero--quiet.hero--botanical[data-editorial] .hero__story.botanical{bottom:-2px;}
+.botanical .botanical__foreground{mask-image:linear-gradient(180deg,transparent calc(var(--foliage-edge,45%) - 3px),#000 calc(var(--foliage-edge,45%) + 3px));-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--foliage-edge,45%) - 3px),#000 calc(var(--foliage-edge,45%) + 3px));}
+}

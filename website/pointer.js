@@ -8,6 +8,7 @@
   bubble.className = 'bn-pointer'; bubble.setAttribute('aria-hidden','true'); document.body.append(bubble);
   let frame = 0, point = null, visible = false, active = null, baseRect = null;
   const returns = new Map();
+  let shape = null, lastFrame = 0, wasControl = false;
   const canvas = document.createElement('canvas');canvas.width=canvas.height=1;
   const swatch = canvas.getContext('2d',{willReadFrequently:true});
   function releaseControl(spring = true) {
@@ -32,8 +33,8 @@
   }
   const enabled = () => fine.matches && !reduced.matches && !contrast.matches && !transparency.matches;
   const native = 'iframe';
-  function reset() { releaseControl(false); returns.forEach(animation => animation.cancel()); returns.clear(); visible = false; document.documentElement.classList.remove('bn-pointer-on'); bubble.classList.remove('is-visible'); }
-  function render() {
+  function reset() { releaseControl(false); returns.forEach(animation => animation.cancel()); returns.clear(); visible = false; shape = null; lastFrame = 0; wasControl = false; document.documentElement.classList.remove('bn-pointer-on'); bubble.classList.remove('is-visible'); }
+  function render(time = performance.now()) {
     frame = 0;
     if (!point || !enabled() || document.hidden) return reset();
     const target = document.elementFromPoint(point.x, point.y);
@@ -48,21 +49,37 @@
     if (control && !control.disabled) {
       if (!active) { returns.get(control)?.cancel(); returns.delete(control); active = control; baseRect = control.getBoundingClientRect(); }
       const rect = inNav ? control.getBoundingClientRect() : baseRect;
-      const dx = Math.max(-9, Math.min(9, (point.x - rect.left - rect.width / 2) * .14));
-      const dy = Math.max(-7, Math.min(7, (point.y - rect.top - rect.height / 2) * .14));
+      const dx = inNav ? 0 : Math.max(-5, Math.min(5, (point.x - rect.left - rect.width / 2) * .09));
+      const dy = inNav ? 0 : Math.max(-4, Math.min(4, (point.y - rect.top - rect.height / 2) * .09));
       if (!inNav && rect.width < 360 && rect.height < 120) {
         control.classList.add('bn-jelly');
         control.style.setProperty('--pointer-x', `${dx}px`); control.style.setProperty('--pointer-y', `${dy}px`);
       }
       if (rect.width < 360 && rect.height < 120) {
-        x = rect.left - 6 + dx; y = rect.top - 6 + dy; width = rect.width + 12; height = rect.height + 12;
-        radius = Math.min(22, parseFloat(getComputedStyle(control).borderRadius) || 12);
+        x = rect.left - 3 + dx; y = rect.top - 3 + dy; width = rect.width + 6; height = rect.height + 6;
+        radius = Math.min(height / 2, (parseFloat(getComputedStyle(control).borderRadius) || 0) + 3);
       }
     } else if (text) { x = point.x - 1.5; y = point.y - 12; width = 3; height = 24; radius = 2; }
     if (scene && !control) {
       const revealRadius = parseFloat(scene.style.getPropertyValue('--reveal-radius')) || 0;
       width = height = Math.max(18,revealRadius*2);radius = width/2;x=point.x-width/2;y=point.y-height/2;
     }
+    // One interruptible geometry interpolation: the circle is absorbed into
+    // the button, instead of its center teleporting ahead of its outline.
+    // Reveal geometry stays exact so the outline never trails the image mask.
+    const revealing = !!scene && !control;
+    const goal = [x + width / 2, y + height / 2, width, height, radius];
+    const dt = Math.min((time - (lastFrame || time - 16)) / 1000, .04);
+    lastFrame = time;
+    const morphing = !!control || wasControl;
+    if (!shape || revealing || !morphing) shape = [...goal];
+    const follow = 1 - Math.exp(-24 * dt);
+    shape = shape.map((value, i) => value + (goal[i] - value) * follow);
+    const unsettled = shape.some((value, i) => Math.abs(goal[i] - value) > .12);
+    if (!unsettled) shape = [...goal];
+    wasControl = !!control || (morphing && unsettled);
+    [width, height, radius] = shape.slice(2);
+    x = shape[0] - width / 2; y = shape[1] - height / 2;
     let dark = document.documentElement.dataset.theme === 'dark';
     for(let element=target;element;element=element.parentElement){
       const color=getComputedStyle(element).backgroundColor;
@@ -77,6 +94,7 @@
     bubble.classList.toggle('is-text', !!text);
     bubble.classList.toggle('is-map', !!target.closest('path.country,path.state'));
     bubble.classList.add('is-visible'); document.documentElement.classList.add('bn-pointer-on'); visible = true;
+    if (unsettled && !revealing && !frame) frame = requestAnimationFrame(render);
   }
   document.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse') return reset();

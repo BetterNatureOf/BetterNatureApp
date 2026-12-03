@@ -72,7 +72,6 @@
 
   // ── HERO ────────────────────────────────────────────────────────────
   // Keep the opening intentionally short; program detail lives below it.
-  set('#heroEyebrow', C.hero.introEyebrow || 'A youth-led nonprofit');
   const previousTagline = C.hero.headline?.trim() === 'Feed people. Plant forests.' && C.hero.headlineItalic?.trim() === 'Protect the water.';
   set('#heroHeadline', previousTagline ? 'Care for people.' : C.hero.headline);
   set('#heroHeadlineItalic', previousTagline ? 'Care for our planet.' : C.hero.headlineItalic);

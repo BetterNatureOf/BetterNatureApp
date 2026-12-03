@@ -63,7 +63,11 @@
       for (const name of ['pointerup','pointercancel','pointerleave']) trigger.addEventListener(name, cancelHold);
       trigger.addEventListener('click', () => { if (held) { held = false; return; } choose(root.dataset.theme === 'dark' ? 'light' : 'dark'); });
       trigger.addEventListener('keydown', event => { if (event.key === 'Home') { event.preventDefault(); choose('system'); } });
-      trigger.addEventListener('contextmenu', event => { event.preventDefault(); choose('system'); });
+      trigger.addEventListener('contextmenu', event => {
+        // Touch browsers can open this before the hold timer completes. Consume
+        // the following release click so Auto never immediately toggles away.
+        event.preventDefault(); held = true; cancelHold(); choose('system');
+      });
     }
     // Navigation must work before remote CMS/directory requests finish.
     const nav = document.querySelector('#nav');
