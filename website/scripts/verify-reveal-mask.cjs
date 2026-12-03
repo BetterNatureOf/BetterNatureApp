@@ -1,0 +1,10 @@
+const{chromium}=require('playwright');const{PNG}=require('pngjs');const assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});try{const p=await b.newPage({viewport:{width:1001,height:861},colorScheme:'light'});await p.goto(process.env.BN_PREVIEW_URL||'http://127.0.0.1:8766/');await p.waitForFunction(()=>!document.documentElement.classList.contains('is-loading'));await p.evaluate(()=>document.fonts.ready);await p.locator('.botanical__base').evaluate(e=>e.decode());
+assert.equal(await p.locator('.botanical__reveal .botanical__ecology').count(),1,'all animated ecology belongs to the masked layer');
+const hero=p.locator('[data-botanical-hero]'),scene=p.locator('#botanicalScene');const hr=await hero.boundingBox(),sr=await scene.boundingBox();await p.mouse.move(2,850);const base=PNG.sync.read(await hero.screenshot());
+for(const [object,x,y]of[['water',1275,805],['sun',1150,320],['plant',1048,750]]){const px=sr.x+x/1536*sr.width,py=sr.y+y/1024*sr.height;await p.mouse.move(px,py);await p.waitForFunction(o=>document.querySelector('#botanicalScene').dataset.activeObject===o,object);await p.waitForTimeout(500);const radius=await scene.evaluate(e=>parseFloat(e.style.getPropertyValue('--reveal-radius')));const shot=PNG.sync.read(await hero.screenshot());let changedOutside=0;
+for(let iy=0;iy<base.height;iy++)for(let ix=0;ix<base.width;ix++){if(Math.hypot(ix-(px-hr.x),iy-(py-hr.y))<=radius+5)continue;const i=(iy*base.width+ix)*4;if(Math.max(...[0,1,2].map(k=>Math.abs(base.data[i+k]-shot.data[i+k])))>8)changedOutside++;}
+assert.equal(changedOutside,0,`${object} changed ${changedOutside} pixels outside the bubble`);console.log(`${object}: hidden image and animated effects remain inside the bubble`);
+}
+await p.mouse.move(2,850);await p.waitForTimeout(30);assert.equal(await scene.locator('.botanical__reveal').evaluate(e=>getComputedStyle(e).opacity),'0');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

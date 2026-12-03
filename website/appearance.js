@@ -10,6 +10,14 @@
     const theme = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference;
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
+    root.dataset.themePreference = preference;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.title = `Appearance: ${preference === 'system' ? 'System' : preference}. Click to switch; hold for System.`;
+      button.setAttribute('aria-checked', String(theme === 'dark'));
+      button.dataset.automatic = String(preference === 'system');
+      button.dataset.themeTooltip = `${preference === 'system' ? 'System' : theme === 'dark' ? 'Dark' : 'Light'} · click to switch · hold for Auto`;
+    });
+    document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === preference)));
     document.querySelectorAll('[data-appearance]').forEach(select => { select.value = preference; });
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#111c17' : '#f8faf6');
     window.dispatchEvent(new CustomEvent('bn:appearance', { detail: { theme, preference } }));
@@ -19,6 +27,15 @@
     if (event.key !== key && event.key !== null) return;
     preference = valid(event.newValue) ? event.newValue : 'system'; apply();
   });
+  document.addEventListener('click', event => {
+    const choice = event.target.closest('[data-theme-choice]');
+    if (!choice || !valid(choice.dataset.themeChoice)) return;
+    preference = choice.dataset.themeChoice;
+    try { localStorage.setItem(key, preference); } catch {}
+    apply();
+    const status = document.querySelector('[data-theme-status]');
+    if (status) status.textContent = preference === 'system' ? 'Appearance follows your device.' : `${preference === 'dark' ? 'Dark' : 'Light'} theme selected.`;
+  });
   document.addEventListener('change', event => {
     if (!event.target.matches('[data-appearance]')) return;
     preference = valid(event.target.value) ? event.target.value : 'system';
@@ -27,6 +44,27 @@
   });
   document.addEventListener('DOMContentLoaded', () => {
     apply();
+    const trigger = document.querySelector('[data-theme-toggle]');
+    if (trigger) {
+      let holdTimer, held = false;
+      const choose = value => {
+        preference = value;
+        try { localStorage.setItem(key, preference); } catch {}
+        apply();
+        const status = document.querySelector('[data-theme-status]');
+        if (status) status.textContent = value === 'system' ? 'Appearance follows your device.' : `${value} appearance selected.`;
+      };
+      const cancelHold = () => { clearTimeout(holdTimer); trigger.classList.remove('is-holding'); };
+      trigger.addEventListener('pointerdown', event => {
+        if (event.button !== 0) return;
+        held = false; trigger.classList.add('is-holding');
+        holdTimer = setTimeout(() => { held = true; choose('system'); cancelHold(); }, 650);
+      });
+      for (const name of ['pointerup','pointercancel','pointerleave']) trigger.addEventListener(name, cancelHold);
+      trigger.addEventListener('click', () => { if (held) { held = false; return; } choose(root.dataset.theme === 'dark' ? 'light' : 'dark'); });
+      trigger.addEventListener('keydown', event => { if (event.key === 'Home') { event.preventDefault(); choose('system'); } });
+      trigger.addEventListener('contextmenu', event => { event.preventDefault(); choose('system'); });
+    }
     // Navigation must work before remote CMS/directory requests finish.
     const nav = document.querySelector('#nav');
     const burger = document.querySelector('#burger');

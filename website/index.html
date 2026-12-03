@@ -5,11 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#f8faf6" />
-  <script src="appearance.js?v=mobile-room-1"></script>
+  <script src="appearance.js?v=botanical-1"></script>
+  <link rel="stylesheet" href="loading.css?v=blossom-1" />
+  <script>
+    window.bnLoadingStarted = performance.now();
+    document.documentElement.classList.add('is-loading');
+    window.bnLoadingFallback = setTimeout(() => {
+      document.documentElement.classList.remove('is-loading');
+      document.querySelector('[data-site-loader]')?.remove();
+      document.querySelectorAll('#nav[inert],main[inert],footer[inert]').forEach(element => element.removeAttribute('inert'));
+    }, 6500);
+  </script>
+  <script defer src="loading.js?v=blossom-1"></script>
   <script defer src="navigation.js"></script>
   <script defer src="mobile-layout.js?v=mobile-room-1"></script>
   <script defer src="select-menu.js?v=mobile-room-1"></script>
-  <script defer src="pointer.js?v=mobile-room-1"></script>
+  <script defer src="pointer.js?v=botanical-1"></script>
   <title>BetterNature — Rescue. Restore. Protect.</title>
   <meta name="description" content="Youth-led nonprofit: three programs, one mission. We rescue surplus food, plant native forests, and clean the waterways communities depend on. 38 cities." />
   <meta property="og:title" content="BetterNature — Rescue. Restore. Protect." />
@@ -24,9 +35,67 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="motion.css" />
   <link rel="stylesheet" href="experience.css" />
-  <link rel="stylesheet" href="homepage.css?v=instagram-wide-1" />
+  <link rel="stylesheet" href="homepage.css?v=botanical-1" />
+  <link rel="stylesheet" href="botanical.css?v=botanical-1" />
+  <script defer src="botanical.js?v=botanical-1"></script>
+  <script defer src="interaction-polish.js?v=botanical-1"></script>
 </head>
 <body>
+<div class="site-loader" data-site-loader role="status" aria-label="Loading BetterNature">
+  <div class="site-loader__identity">
+    <svg class="site-loader__mark" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true"><defs><clipPath id="loaderLogoClip"><circle cx="60" cy="60" r="50" /></clipPath></defs>
+      <image class="site-loader__ghost" clip-path="url(#loaderLogoClip)" href="logo.png" x="10" y="10" width="100" height="100" />
+      <!-- Tree contours extracted from the dark trunk and branches in logo.png. -->
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.000s" d="M43.18 50.78L43.87 50.78L45.25 52.86L46.41 53.09L46.41 54.24L47.79 55.85L49.17 59.77L49.86 59.77L49.86 58.62L51.01 54.93L52.63 52.4L53.09 52.4L54.7 50.78L55.39 51.47L56.54 51.01L57.93 51.94L56.08 54.01L54.47 58.62L54.47 62.3L55.62 66.45L56.77 68.53L58.85 65.3L61.61 62.3L62.07 62.3L64.38 60.23L65.3 60L65.76 59.31L66.45 59.31L67.83 58.39L68.53 58.39L68.06 60L68.06 60.69L68.53 60.69L71.75 59.77L72.21 59.31L74.06 59.08L77.28 57.47L78.89 57.47L80.28 56.31L81.2 56.77L83.27 56.54L83.5 57L82.58 57.7L84.65 58.85L86.96 58.85L91.34 57.93L91.11 58.85L92.03 60L93.64 60.23L93.64 60.69L95.48 61.61L94.56 62.76L94.56 62.07L93.18 60.92L91.11 60.69L90.65 60.23L88.57 60.23L88.57 60.92L90.18 62.53L91.57 63.23L91.11 64.38L92.26 65.76L90.88 66.22L90.18 64.84L87.65 62.3L83.04 59.31L81.43 59.31L80.97 60.23L81.43 63L82.12 63.92L80.74 63.46L78.43 60L73.82 60.92L70.14 62.76L68.06 63.23L65.76 65.76L62.3 70.83L60.69 75.21L60 79.82L60.46 85.35L62.07 90.18L64.38 94.1L67.83 98.02L68.29 98.02L69.22 99.17L72.67 101.47L77.51 103.32L77.51 103.78L73.82 104.7L73.36 105.16L71.29 105.39L70.83 105.85L69.22 105.85L64.15 106.77L56.08 106.77L54.7 106.31L52.17 106.31L51.94 105.85L49.4 105.85L49.17 105.39L47.1 105.16L45.25 104.24L43.87 104.24L43.64 103.78L40.88 103.09L40.65 102.63L39.49 102.4L39.03 101.71L38.34 101.71L37.19 100.78L36.5 100.78L36.04 100.09L34.65 99.63L33.96 98.71L32.81 98.25L33.96 97.33L35.58 97.1L35.58 96.64L36.73 95.71L36.73 95.02L37.19 95.02L37.42 95.71L37.65 95.02L38.57 94.33L39.26 95.25L40.18 95.48L40.41 94.1L40.88 94.1L41.34 93.41L41.57 94.33L42.26 94.56L43.18 92.95L43.41 93.87L45.71 92.26L46.87 90.88L47.33 90.88L47.33 90.41L48.94 88.8L51.01 84.88L52.63 79.82L52.63 72.21L51.47 69.22L50.09 67.6L48.02 63.69L45.02 62.53L43.87 65.07L42.49 66.68L42.26 68.06L41.57 68.06L42.49 65.53L44.33 63.23L44.33 61.84L42.72 60.92L41.34 60.92L40.65 62.53L37.65 62.53L37.42 63L36.73 63L36.04 61.61L37.19 60.92L38.11 60.92L38.34 60.46L37.42 59.54L35.81 58.85L34.19 58.85L31.66 61.84L31.66 62.3L32.35 62.53L32.58 63.92L31.66 64.38L31.43 65.99L32.81 66.45L33.5 67.6L33.96 67.6L34.19 68.53L32.81 66.91L31.43 66.45L29.82 67.83L28.43 70.37L26.82 71.75L26.82 72.21L26.36 71.75L24.75 72.21L24.75 71.75L26.13 71.29L27.28 70.14L27.28 68.29L28.89 65.99L30.05 62.07L31.43 59.54L33.04 58.39L33.04 57.7L31.2 57.47L31.2 56.77L33.04 56.77L34.88 58.16L39.72 59.77L46.64 60.23L45.48 56.77L44.56 55.62L41.34 55.16L38.8 53.09L40.41 51.47L40.65 52.86L42.03 53.78L43.18 54.01L43.41 53.55L42.72 52.17L42.72 51.24L43.18 50.78Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.018s" d="M73.36 22.67L73.82 22.67L74.06 24.29L72.9 24.29L71.75 25.44L70.14 26.13L68.76 27.74L68.29 27.74L68.06 30.74L70.37 30.74L70.37 31.2L67.6 31.66L67.14 33.04L65.53 33.96L65.3 35.12L66.68 36.5L66.68 36.96L65.76 36.96L64.61 37.65L64.84 39.03L67.83 39.26L67.37 40.41L67.6 44.79L68.06 45.94L68.99 46.18L69.22 47.56L68.29 48.02L68.29 46.87L66.91 43.87L66.68 40.88L66.22 40.41L63.92 40.41L63.46 40.88L63 40.88L58.62 45.25L58.39 46.18L57.47 46.18L56.54 45.25L54.47 45.02L55.16 44.1L55.16 43.41L56.31 42.26L56.31 41.57L57 41.34L57.93 41.8L59.31 40.88L59.31 38.8L61.38 37.19L64.84 31.89L65.76 31.2L66.22 30.28L66.22 27.74L66.45 27.28L67.37 27.05L66.91 25.9L67.6 25.9L68.29 27.74L68.53 26.82L70.14 25.44L72.44 24.29L73.36 22.67Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.036s" d="M54.24 25.21L54.93 25.21L54.24 27.05L51.01 30.51L49.4 33.27L48.02 34.65L47.33 34.65L46.87 33.96L45.94 34.19L45.94 35.12L46.87 36.04L46.87 36.73L47.79 36.96L46.41 39.49L46.87 41.34L45.48 43.87L45.02 43.87L44.33 42.95L43.64 43.18L42.95 42.95L42.95 41.57L45.02 41.57L45.48 40.65L45.25 38.57L44.33 38.34L44.33 38.8L43.87 38.8L44.1 37.19L45.48 35.35L45.25 33.27L46.87 33.04L47.1 32.35L48.94 30.74L49.63 28.89L49.86 29.82L50.78 30.28L50.55 28.43L51.71 27.74L53.09 25.44L54.24 25.21Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.054s" d="M74.98 46.87L75.67 46.87L76.36 47.56L74.98 48.02L73.82 49.4L73.36 49.4L70.6 52.86L69.45 53.09L69.22 51.94L68.53 51.71L68.53 48.94L68.99 49.17L69.45 50.55L70.83 50.55L71.98 49.86L72.67 48.48L74.98 46.87Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.072s" d="M103.55 51.24L103.78 51.71L104.7 51.71L105.16 52.17L105.16 53.09L103.32 54.47L101.24 57.7L98.94 58.85L97.79 59.31L98.02 58.16L99.17 57L101.71 55.85L103.55 52.17L103.55 51.24Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.090s" d="M25.21 41.11L28.2 41.11L29.35 42.49L30.51 42.26L30.74 43.18L31.66 44.1L30.51 45.02L30.51 45.48L29.82 44.56L27.05 42.03L25.44 42.03L25.21 42.49L24.06 42.72L22.9 42.49L22.9 42.03L24.98 42.03L25.21 41.11Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.108s" d="M63.23 54.01L64.61 54.01L63.46 55.62L63.92 56.54L65.07 57.24L63.23 57L61.61 55.85L60.46 56.08L60.23 55.16L63.23 54.01Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.126s" d="M60.46 48.48L64.38 48.94L64.84 49.4L64.38 50.09L60.92 50.32L60.46 48.48Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.144s" d="M56.77 32.81L57.93 32.81L57.7 35.81L57 36.73L56.31 36.5L55.85 35.12L56.08 33.73L56.77 32.81Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.162s" d="M89.49 33.5L90.65 33.96L90.65 34.42L89.49 35.35L92.49 34.19L92.49 34.65L91.8 34.88L89.72 36.27L88.34 36.5L88.11 35.58L89.03 34.88L89.49 33.5Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.180s" d="M71.75 33.27L72.9 33.27L73.59 33.96L75.21 33.73L75.9 34.65L75.67 35.12L72.21 35.35L72.44 34.42L71.75 33.27Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.198s" d="M98.02 68.06L101.24 69.22L102.4 70.37L102.86 71.29L102.63 71.98L100.78 69.91L99.86 69.45L98.02 69.45L98.02 68.06Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.216s" d="M102.4 61.15L103.32 61.61L101.71 62.53L96.64 62.53L95.94 62.3L95.94 61.84L98.94 62.3L102.4 61.15Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M36.27 44.33L37.65 45.25L37.19 46.64L36.5 47.1L35.12 45.94L35.35 44.79L36.27 44.33Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M85.58 43.18L85.81 44.1L87.42 44.56L86.5 45.02L86.27 44.56L84.65 44.1L82.35 45.94L82.58 46.64L80.51 46.18L80.51 45.71L82.58 45.25L85.58 43.18Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M29.35 46.87L30.28 46.87L31.2 47.79L32.12 47.79L33.73 49.63L33.5 49.86L29.12 47.56L29.35 46.87Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M89.72 42.72L90.88 42.72L91.8 43.64L89.26 44.1L89.03 44.56L89.49 45.25L88.8 44.56L88.11 44.56L88.11 44.1L89.72 42.72Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M31.66 37.88L32.12 38.57L31.43 39.95L32.12 39.49L32.58 39.72L32.58 41.11L33.27 42.49L34.19 43.18L34.19 43.64L33.73 43.64L32.58 42.03L32.35 40.88L30.97 39.95L30.97 38.8L31.66 37.88Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M81.2 40.18L83.73 40.88L79.59 41.8L79.59 42.49L78.89 42.72L79.35 41.57L78.66 41.57L78.43 41.11L80.28 41.11L81.2 40.18Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M41.8 29.59L42.49 30.51L44.33 30.51L44.1 31.43L42.26 31.66L41.8 29.59Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M79.59 38.11L81.2 38.34L81.43 38.8L79.35 39.26L79.12 38.8L77.74 38.8L79.59 38.11Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M75.67 39.03L77.51 39.26L76.36 39.49L76.13 39.95L75.67 39.49L74.75 39.72L72.67 39.95L72.67 39.49L74.52 39.49L75.67 39.03Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M45.25 46.18L46.41 46.41L46.41 47.1L45.48 47.56L45.25 47.79L44.56 47.33L44.56 46.64L45.25 46.18Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M18.53 37.42L20.14 37.88L21.98 40.41L21.75 40.18L20.6 38.57L19.91 38.34L19.22 38.8L18.53 37.42Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M94.33 63L94.56 63.23L93.64 64.38L93.64 65.53L92.95 65.99L92.72 64.61L94.33 63Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M83.5 37.42L84.42 37.42L84.42 38.11L83.73 39.03L82.81 38.8L83.5 37.42Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M65.99 52.17L67.6 52.17L67.6 52.63L66.68 53.09L65.99 53.78L65.99 52.17Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M82.81 63.46L83.5 63.46L84.42 64.15L86.73 64.15L86.27 64.38L84.19 64.38L83.96 64.84L82.81 63.46Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M27.28 54.47L28.43 55.39L28.43 56.54L27.51 56.54L27.74 55.16L27.28 54.47Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M78.89 46.64L79.59 46.64L79.59 47.1L78.43 47.79L77.74 47.33L78.89 46.64Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M79.82 28.2L81.2 28.2L81.43 28.89L79.82 28.89L79.82 28.2Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M33.73 35.12L34.19 35.12L34.19 35.81L33.5 36.5L33.04 36.5L33.04 35.81L33.73 35.12Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M28.43 52.86L29.12 53.09L28.89 54.01L28.2 53.78L28.43 52.86Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M92.72 69.68L93.41 71.98L92.72 71.52L92.72 69.68Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M70.14 38.8L70.6 39.26L69.91 39.49L69.91 39.95L69.22 40.41L68.76 40.18L69.45 39.95L70.14 38.8Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M24.98 64.61L26.36 64.61L26.36 65.3L25.67 65.3L24.98 64.61Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M84.42 68.06L85.12 68.29L84.42 68.29L84.42 69.45L84.19 69.91L83.96 68.53L84.42 68.06Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M26.13 73.36L26.13 74.98L26.13 73.36Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M50.78 26.36L51.47 26.36L51.01 27.05L50.55 27.28L50.78 26.36Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M84.19 53.78L84.42 54.47L83.27 55.62L83.04 55.39L83.96 54.7L84.19 53.78Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M84.42 71.52L84.88 71.52L84.65 72.67L84.42 72.9L84.42 71.52Z"/>
+      <path class="site-loader__tree" pathLength="100" style="--tree-delay:0.220s" d="M39.72 68.06L40.41 68.06L40.18 68.76L39.49 68.53L39.72 68.06Z"/>
+      <circle class="site-loader__track" cx="60" cy="60" r="53" />
+      <circle class="site-loader__trace" cx="60" cy="60" r="53" pathLength="100" transform="rotate(-90 60 60)" />
+      <image class="site-loader__fill" clip-path="url(#loaderLogoClip)" href="logo.png" x="10" y="10" width="100" height="100" />
+    </svg>
+    <span class="site-loader__name">BetterNature</span>
+    <span class="sr-only">Preparing the page</span>
+  </div>
+</div>
 <a class="skip-link" href="#top">Skip to content</a>
 
 <!-- ══════════════════════════ NAV -->
@@ -50,8 +119,9 @@
   </nav>
   <nav class="nav__quick" aria-label="Quick links"><a href="#mission">Mission</a><a href="#programs">Programs</a><a href="#impact">Impact</a><a href="#chapters">Chapters</a><a class="nav__partner nav__quickPartner" href="https://app.betternatureofficial.org/#/signup/restaurant">Partner ↗</a></nav>
   <div class="nav__tools">
+  <div class="theme-picker" data-theme-picker><button type="button" class="theme-switch" data-theme-toggle role="switch" aria-label="Dark appearance" aria-checked="false" aria-describedby="themeHelp"><span class="theme-switch__thumb" aria-hidden="true"><svg class="theme-switch__sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="theme-switch__moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14A8 8 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></svg></span><span class="theme-switch__auto" aria-hidden="true"></span><svg class="theme-switch__hold" viewBox="0 0 64 36" aria-hidden="true"><rect x="1" y="1" width="62" height="34" rx="17" pathLength="100"/></svg></button></div><span class="sr-only" id="themeHelp">Press to switch light and dark. Hold to follow your device again, or press Home while focused.</span><span class="sr-only" data-theme-status role="status"></span>
   <div class="nav__ctas">
-    <label class="appearance"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><span class="sr-only">Appearance</span><select data-appearance aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+
     <a class="btn btn--ghost nav__signin" href="https://app.betternatureofficial.org/#/login">Sign in</a>
     <a class="btn btn--ghost nav__join" href="https://app.betternatureofficial.org/#/signup">Sign up</a>
     <a class="btn btn--pink" href="https://www.zeffy.com/en-US/donation-form/betternature">Donate</a>
@@ -65,7 +135,7 @@
 <main id="top" tabindex="-1">
 
 <!-- ══════════════════════════ HERO -->
-<section class="hero hero--quiet" data-editorial="true">
+<section class="hero hero--quiet hero--botanical" data-editorial="true" data-botanical-hero>
   <div class="hero__grain"></div>
   <div class="hero__shape hero__shape--1"></div>
   <div class="hero__shape hero__shape--2"></div>
@@ -77,16 +147,20 @@
         <span id="heroHeadline">Care for <span class="hero__highlight hero__highlight--people">people</span>.</span>
         <em id="heroHeadlineItalic">Care for our <span class="hero__highlight hero__highlight--planet">planet</span>.</em>
       </h1>
+
+    </div>
       <div class="hero__aside">
-        <p class="hero__sub" id="heroSub">Help rescue <span class="hero__cause hero__cause--food">food</span>, restore <span class="hero__cause hero__cause--forest">native forests</span>, and protect <span class="hero__cause hero__cause--water">waterways</span>.</p>
-        <div class="hero__ctas"><a class="btn btn--pink btn--lg" id="heroCta1" href="#chapters">Find your chapter <span aria-hidden="true">↗</span></a></div>
+
+        <div class="hero__ctas"><a class="btn btn--pink btn--lg" id="heroCta1" href="#chapters" aria-label="Explore chapters">Explore <span aria-hidden="true">↗</span></a></div>
+
       </div>
-    </div>
-    <div class="hero__story" aria-hidden="true">
-      <img src="images/iris-community.jpg" alt="" width="1000" height="800" fetchpriority="high">
-      <img src="images/native-trees.jpg" alt="" width="900" height="720" loading="eager">
-      <img src="images/waterway-cleanup.jpg" alt="" width="900" height="720" loading="eager">
-    </div>
+    <figure class="hero__story botanical" id="botanicalScene" data-hover-reveal data-reveal-radius="100" data-reveal-softness="18" role="img" aria-label="Botanical illustration of rescued produce, native seedlings and water.">
+      <img class="botanical__base" src="images/botanical-garden.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+      <div class="botanical__reveal" aria-hidden="true"><img data-reveal-image src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='2'/%3E" data-src="images/botanical-roots.webp" alt="" width="1536" height="1024" decoding="async"><svg class="botanical__science" viewBox="0 0 1536 1024" aria-hidden="true" fill="none"><defs><radialGradient id="botanicalSun"><stop stop-color="#fff5c9"/><stop offset="1" stop-color="#e4b76c"/></radialGradient></defs><g class="botanical__sun"><circle cx="1150" cy="320" r="102" fill="url(#botanicalSun)" opacity=".13"/><circle cx="1150" cy="320" r="82" fill="url(#botanicalSun)"/><circle cx="1150" cy="320" r="90" stroke="#d9ac60" stroke-width="1" opacity=".55"/><path class="botanical__sun-rays" d="M1150 211v-19m0 256v-19m109-109h19m-256 0h19m186-77 13-13m-180 180 13-13m154 0 13 13m-180-180 13 13" stroke="#d9ac60" stroke-width="1.6" stroke-linecap="round"/></g></svg>      <svg class="botanical__ecology" viewBox="0 0 1536 1024" aria-hidden="true" fill="none"><defs><clipPath id="foregroundLeaves" clipPathUnits="objectBoundingBox"><rect x=".58" y="0" width=".42" height=".55"/><rect x=".12" y=".39" width=".35" height=".17"/></clipPath><linearGradient id="waterToRoots" x1="1280" y1="800" x2="920" y2="930" gradientUnits="userSpaceOnUse"><stop stop-color="#bce9e6"/><stop offset="1" stop-color="#4b9dae"/></linearGradient></defs><g class="botanical__watering"><path class="botanical__bank" d="M1275 805 C1220 850 1180 833 1125 891 S1005 958 930 924 C865 967 813 991 750 974 S625 1005 565 982 S455 963 395 986"/><path class="botanical__waterbed" d="M1275 805 C1220 850 1180 833 1125 891 S1005 958 930 924 C865 967 813 991 750 974 S625 1005 565 982 S455 963 395 986"/><path class="botanical__current" d="M1275 805 C1220 850 1180 833 1125 891 S1005 958 930 924 C865 967 813 991 750 974 S625 1005 565 982 S455 963 395 986"/><path class="botanical__uptake" d="M930 924 Q905 884 917 822L920 680M1048 925Q1046 867 1048 791L1045 606M930 924 886 949M1048 925 1090 955" stroke="#a9ddd2" stroke-width="2" stroke-dasharray="5 12"/><g class="botanical__ripples" stroke="#d4f3ec" stroke-width="1" opacity=".65"><ellipse cx="1083" cy="927" rx="9" ry="2"/><ellipse cx="813" cy="978" rx="8" ry="2"/><ellipse cx="615" cy="991" rx="8" ry="2"/></g><g fill="#927b5e" opacity=".6"><ellipse cx="796" cy="965" rx="5" ry="3"/><ellipse cx="690" cy="994" rx="4" ry="2"/><ellipse cx="508" cy="977" rx="5" ry="3"/></g></g><g class="botanical__photosynthesis"><g class="botanical__sunlight" stroke="#e1bb77" stroke-linecap="round"><path d="M1117 402Q1076 487 1045 606M1100 391Q1008 520 920 680M1176 402Q1140 478 1090 530" stroke-width="1" opacity=".22"/><path class="botanical__photons" d="M1117 402Q1076 487 1045 606M1100 391Q1008 520 920 680M1176 402Q1140 478 1090 530" stroke-width="2" stroke-dasharray="2 28"/></g><g class="botanical__chlorophyll" stroke="#abc985" fill="#b5d48b"><circle cx="920" cy="680" r="5"/><circle cx="1045" cy="606" r="5"/><circle cx="1090" cy="530" r="4"/></g><path class="botanical__sugars" d="M920 680Q925 754 917 822L930 924M1045 606Q1040 708 1048 791L1048 925" stroke="#acd38d" stroke-width="1.8" stroke-dasharray="3 19"/><g class="botanical__oxygen" stroke="#c9e1cb" stroke-width="1.2" fill="none"><circle cx="903" cy="657" r="3"/><circle cx="1032" cy="579" r="2.5"/><circle cx="1073" cy="510" r="2"/></g></g><g class="botanical__plant-response" stroke="#a8c285" stroke-width="2"><path d="M917 820Q927 740 920 680M1048 790Q1042 685 1045 606" stroke-dasharray="3 13"/><circle cx="920" cy="680" r="7"/><circle cx="1045" cy="606" r="7"/></g><g class="botanical__produce-response" fill="#cba36b"><circle cx="575" cy="680" r="3"/><circle cx="620" cy="620" r="2"/><circle cx="495" cy="610" r="3"/><circle cx="677" cy="665" r="2"/></g><g class="botanical__pollen" fill="#f2c886"><circle cx="1390" cy="240" r="3"/><circle cx="1355" cy="215" r="2"/><circle cx="1430" cy="310" r="3"/><circle cx="1390" cy="290" r="2"/></g></svg></div>
+
+      <img class="botanical__foreground" src="images/botanical-garden.webp" alt="" width="1536" height="1024" aria-hidden="true" decoding="async">
+    </figure>
+
   </div>
 
 </section>
@@ -121,13 +195,12 @@
     <details class="impact-method"><summary>Where these numbers come from</summary><p id="impactSource">Published Better Nature totals. Live reporting is being checked.</p><p>Food weight, service counts and environmental estimates are different measures and must not be added together. Service counts do not establish a count of unique people. Environmental figures are reported estimates, not direct measurements; a published calculation method is not yet available here.</p></details>
     <section class="impact-social" id="impactInstagram" aria-labelledby="instagramTitle">
       <div class="impact-social__intro">
-        <div class="eyebrow eyebrow--light">Our community, in motion</div>
-        <h3 id="instagramTitle">Follow<br> the <em>work.</em></h3>
-        <p>Updates from our community, on Instagram.</p>
+        <div><div class="eyebrow">From our community</div><h3 id="instagramTitle">Follow the <em>work.</em></h3></div>
+        <a class="instagram-profile" href="https://www.instagram.com/official.better.nature/" target="_blank" rel="noopener noreferrer">@official.better.nature ↗</a>
       </div>
       <div class="instagram__panel">
         <div class="instagram__window" tabindex="0" role="region" aria-label="Instagram posts; scroll to explore the feed"><div class="instagram__embed" id="instagramEmbed"></div></div>
-        <div class="instagram__browse"><a class="instagram-profile" href="https://www.instagram.com/official.better.nature/" target="_blank" rel="noopener noreferrer">@official.better.nature ↗</a><p class="instagram__hint">Scroll to explore posts ↓</p></div>
+
         <p class="instagram__status" id="instagramStatus" role="status">Instagram posts load when you reach this section.</p>
         <button type="button" class="instagram__retry" id="instagramRetry" hidden>Try loading posts again</button>
       </div>
