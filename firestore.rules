@@ -1009,7 +1009,14 @@ service cloud.firestore {
         && !request.resource.data.keys().hasAny(['destination_confirmation', 'destination_history',
              'receiving_receipt', 'receiver_uid', 'receiver_assigned_at', 'receiver_assigned_by',
              'custody_transfer', 'custody_transfer_history', 'safety_hold', 'safety_resolution',
-             'dispatch', 'receiving_site', 'remainder_disposition', 'partner_request'])
+             'dispatch', 'receiving_site', 'remainder_disposition', 'partner_request',
+             // Lifecycle fields the server acts on (release ledger, volunteer
+             // notices, re-dispatch). A donor must not be able to pre-fill them
+             // at create time to dock a volunteer or send a fake notice.
+             'released_by', 'released_at', 'released_reason',
+             'handoff_from_uid', 'handoff_from_name', 'handoff_from_phone', 'handoff_at',
+             'handoff_reason', 'handoff_unverified', 'handoff_unverified_at', 'handoff_unverified_note',
+             'abandoned_at', 'abandoned_by', 'abandoned_reason', 'abandoned_prior_claimant'])
         && request.resource.data.estimated_weight_lbs is number
         && request.resource.data.estimated_weight_lbs > 0
         && approvedPickupRestaurant(pickupRid())
@@ -1326,13 +1333,13 @@ service cloud.firestore {
     }
 
     // ── sms_outbox ──
-    // Queue read/written by the Cloud Function dispatcher. Signed-in
-    // users can enqueue (they're already authenticated to post a pickup,
-    // claim, or complete — that's when we add to this queue). Nobody
-    // reads or edits except the server function via admin SDK.
+    // Server-only queue. Clients may not enqueue: a client-written row
+    // would let any signed-in user text any number on our paid TextBelt
+    // key. SMS rows must be written by the server (admin SDK / Worker)
+    // after it looks the recipient up itself.
     match /sms_outbox/{id} {
       allow read: if false;
-      allow create: if isSignedIn();
+      allow create: if false;
       allow update, delete: if false;
     }
 

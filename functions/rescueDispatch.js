@@ -77,6 +77,9 @@ function currentGeneration(p) {
   const events = [
     { source: 'open', at: p?.destination_confirmation?.confirmed_at, exclude: null },
     { source: 'release', at: p?.released_at, exclude: p?.released_by },
+    // A volunteer handed the run back before collection: offer it again,
+    // skipping the person who handed it off.
+    { source: 'handoff', at: p?.handoff_at, exclude: p?.handoff_from_uid },
     { source: 'abandon', at: p?.abandoned_at, exclude: p?.abandoned_prior_claimant },
   ].filter((e) => stamp(e.at));
   if (!events.length) return null;
@@ -327,7 +330,7 @@ async function runRound(db, pickupRef, s, p, { now, routing }) {
 
     const ring = new Set(cells);
     const excluded = new Set([...(st.excluded_uids || []), current.receiver_uid, current.restaurant_user_id,
-      current.restaurant_id, current.released_by, current.abandoned_prior_claimant].filter(Boolean));
+      current.restaurant_id, current.released_by, current.handoff_from_uid, current.abandoned_prior_claimant].filter(Boolean));
     const genId = safeId(st.generation);
     const skipped = { excluded: 0, already_offered: 0, stale: 0, ineligible: 0, busy: 0, has_offer: 0, does_not_fit: 0,
       cannot_make_it: 0, unknown_travel: 0 };

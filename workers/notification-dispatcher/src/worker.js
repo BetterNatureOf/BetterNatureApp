@@ -155,7 +155,7 @@ async function pickupAlertTtl(env, token, pickupId) {
   if (!res.ok) throw new Error(`Could not check rescue availability (${res.status})`);
   const pickup = unwrapFields((await res.json()).fields || {});
   if (pickup.status !== 'available' || pickup.claimed_by || pickup.safety_hold ||
-      pickup.verified_by_restaurant_at || pickup.handoff_from_uid) return 0;
+      pickup.verified_by_restaurant_at) return 0;
   const cutoff = Math.min(Date.parse(pickup.destination_confirmation?.pickup_by ?? pickup.pickup_window_until),
     Date.parse(pickup.destination_confirmation?.arrival_by));
   return Math.min(3600, Math.floor((cutoff - Date.now()) / 1000));
@@ -167,7 +167,7 @@ async function sendPush(env, doc, ttl) {
     include_player_ids: [doc.fields.player_id],
     headings: { en: doc.fields.title || 'BetterNature' },
     contents: { en: doc.fields.body || '' },
-    url: doc.fields.url || undefined,
+    url: safeUrl(doc.fields.url) || undefined,
     data: doc.fields.data || {},
     ...(ttl ? { ttl, idempotency_key: doc.fields.idempotency_key } : {}),
   };
@@ -183,14 +183,18 @@ async function sendPush(env, doc, ttl) {
 }
 
 async function sendEmail(env, doc) {
-  const subject = doc.fields.title || 'BetterNature';
-  const greeting = doc.fields.name ? `Hi ${doc.fields.name},` : 'Hi,';
-  const cta = doc.fields.url
-    ? `<p style="margin:24px 0"><a href="${doc.fields.url}" style="background:#1B3A2D;color:#FFF;text-decoration:none;padding:12px 18px;border-radius:999px;display:inline-block;font-weight:700">Open in BetterNature</a></p>`
+  // Title, name and link can come from user-written docs (e.g. a donor broadcast),
+  // so everything that reaches the HTML is escaped and the link is restricted to
+  // our own domains.
+  const subject = String(doc.fields.title || 'BetterNature').replace(/[\r\n]+/g, ' ').slice(0, 200);
+  const greeting = doc.fields.name ? `Hi ${escape(doc.fields.name)},` : 'Hi,';
+  const link = safeUrl(doc.fields.url);
+  const cta = link
+    ? `<p style="margin:24px 0"><a href="${escape(link)}" style="background:#1B3A2D;color:#FFF;text-decoration:none;padding:12px 18px;border-radius:999px;display:inline-block;font-weight:700">Open in BetterNature</a></p>`
     : '';
   const html = `
     <div style="font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#1B3A2D">
-      <h2 style="margin:0 0 8px;font-size:24px;color:#1B3A2D">${subject}</h2>
+      <h2 style="margin:0 0 8px;font-size:24px;color:#1B3A2D">${escape(subject)}</h2>
       <p style="margin:0 0 12px;color:#5A574F">${greeting}</p>
       <p style="margin:0 0 12px;color:#1B3A2D;line-height:1.5;white-space:pre-line">${escape(doc.fields.body || '')}</p>
       ${cta}
@@ -230,7 +234,24 @@ async function sendEmail(env, doc) {
   throw new Error('Neither RESEND_API_KEY nor BREVO_API_KEY is set');
 }
 function escape(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return String(s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+const APP_ORIGIN = 'https://app.betternatureofficial.org';
+// Only https links on betternatureofficial.org (or app-relative paths) are allowed
+// into a push or email. Anything else is dropped rather than sent.
+function safeUrl(raw) {
+  if (typeof raw !== 'string' || !raw.trim()) return '';
+  const v = raw.trim();
+  try {
+    const u = v.startsWith('/') && !v.startsWith('//') ? new URL(v, APP_ORIGIN) : new URL(v);
+    if (u.protocol !== 'https:') return '';
+    if (u.hostname !== 'betternatureofficial.org' && !u.hostname.endsWith('.betternatureofficial.org')) return '';
+    return u.toString();
+  } catch {
+    return '';
+  }
 }
 function parseFrom(raw) {
   const m = /^(.+?)\s*<(.+?)>$/.exec(raw || '');

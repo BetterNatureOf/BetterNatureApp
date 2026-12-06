@@ -154,11 +154,9 @@ const fmtDate = (iso) => iso
   ? new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
   : '';
 const fmtN = (n) => Math.round(Number(n) || 0).toLocaleString('en-US');
-// Minimal HTML escaper — receipt data comes from Firestore fields
-// filled in by volunteers + restaurants, so we can't trust any of
-// it to be safe raw. Only the drop-off caption interpolates
-// user-supplied text right now, but keep the helper here so any
-// future dynamic field is a one-line escapeHtml(...) call.
+// Receipt data comes from Firestore fields filled in by volunteers and
+// restaurants (names, chapter, org fields), so every value that goes
+// into the HTML below is passed through escapeHtml or a number formatter.
 function escapeHtml(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -193,25 +191,25 @@ function render(r) {
       <div>
         <p class="badge">501(c)(3) Donation Receipt</p>
         <h1>Thank you for your contribution.</h1>
-        <p class="receipt-no">Receipt No. ${r.receipt_no || '—'}</p>
+        <p class="receipt-no">Receipt No. ${escapeHtml(r.receipt_no || '—')}</p>
       </div>
       <div style="text-align:right;">
         <img src="logo.png" alt="" class="logo" onerror="this.style.display='none'" />
-        <p class="org-name" style="margin-top:8px;">${orgName}</p>
-        <p class="org-sub">${orgSite}</p>
+        <p class="org-name" style="margin-top:8px;">${escapeHtml(orgName)}</p>
+        <p class="org-sub">${escapeHtml(orgSite)}</p>
       </div>
     </div>
 
     <hr/>
 
-    <div class="row"><span class="k">Donor</span><span class="v">${r.restaurant_name || '—'}</span></div>
+    <div class="row"><span class="k">Donor</span><span class="v">${escapeHtml(r.restaurant_name || '—')}</span></div>
     <div class="row"><span class="k">Date of donation</span><span class="v">${fmtDate(r.picked_up_at)}</span></div>
-    <div class="row"><span class="k">Picked up by</span><span class="v">${r.volunteer_name || 'BetterNature volunteer'}${r.chapter_name ? ' · ' + r.chapter_name + ' Chapter' : ''}</span></div>
+    <div class="row"><span class="k">Picked up by</span><span class="v">${escapeHtml(r.volunteer_name || 'BetterNature volunteer')}${r.chapter_name ? ' · ' + escapeHtml(r.chapter_name) + ' Chapter' : ''}</span></div>
     <div class="row"><span class="k">Issued</span><span class="v">${fmtDate(r.issued_at_iso)}</span></div>
 
     <div class="description">
-      <b>${r.weight_lbs} lbs of prepared / perishable food</b>
-      Equivalent to approximately ${r.meals_equivalent} meals served.
+      <b>${escapeHtml(r.weight_lbs)} lbs of prepared / perishable food</b>
+      Equivalent to approximately ${escapeHtml(r.meals_equivalent)} meals served.
     </div>
 
     ${(() => {
@@ -259,16 +257,16 @@ function render(r) {
 
     <p class="legal">
       <b>No goods or services were provided in exchange for this contribution.</b><br/>
-      ${orgName} is a 501(c)(3) tax-exempt nonprofit organization. EIN: ${ein}.
+      ${escapeHtml(orgName)} is a 501(c)(3) tax-exempt nonprofit organization. EIN: ${escapeHtml(ein)}.
       Per IRS Publication 561, the donor is responsible for determining the
       fair-market value of donated goods. This receipt acknowledges only the
       description and quantity of items received. Please retain this receipt
-      for your tax records. Questions: ${orgEmail}.
+      for your tax records. Questions: ${escapeHtml(orgEmail)}.
     </p>
 
     <div class="actions">
       <button class="btn btn--pink" onclick="window.print()">Print / Save as PDF</button>
-      <a class="btn btn--ghost" href="https://${orgSite}">Visit ${orgName}</a>
+      <a class="btn btn--ghost" href="https://${encodeURI(String(orgSite).replace(/^https?:\/\//i, ''))}">Visit ${escapeHtml(orgName)}</a>
     </div>
   `;
 }
