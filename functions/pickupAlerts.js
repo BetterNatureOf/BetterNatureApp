@@ -14,7 +14,7 @@ function offerDeadline(pickup) {
 
 function offerIsOpen(pickup, now = Date.now()) {
   return pickup?.status === 'available' && !!pickup.chapter_id && !pickup.claimed_by &&
-    !pickup.safety_hold && !pickup.verified_by_restaurant_at && !pickup.handoff_from_uid &&
+    !pickup.safety_hold && !pickup.verified_by_restaurant_at &&
     offerDeadline(pickup) > now;
 }
 

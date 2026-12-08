@@ -249,6 +249,20 @@ describe('pickups: creation', () => {
     await assertFails(setDoc(doc(as('rest'), 'pickups/new1'), draft({ claimed_by: 'volA' })));
   });
 
+  it('restaurant cannot pre-fill release, handoff or abandon fields to dock a volunteer', async () => {
+    for (const forged of [
+      { released_by: 'volA', released_at: new Date() },
+      { handoff_from_uid: 'volA', handoff_at: new Date() },
+      { abandoned_prior_claimant: 'volA', abandoned_at: new Date() },
+    ]) {
+      await assertFails(setDoc(doc(as('rest'), 'pickups/forged'), draft(forged)));
+    }
+  });
+
+  it('no client can enqueue an SMS', async () => {
+    await assertFails(setDoc(doc(as('volA'), 'sms_outbox/s1'), { to: '+15555550100', body: 'hi', status: 'queued' }));
+  });
+
   it('volunteer cannot post a pickup for a restaurant', async () => {
     await assertFails(setDoc(doc(as('volA'), 'pickups/new1'), draft()));
   });

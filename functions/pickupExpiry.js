@@ -9,7 +9,7 @@ function cutoffMillis(value) {
 function canExpire(pickup, now) {
   if (!pickup || !['available', 'pending_destination'].includes(pickup.status) ||
       pickup.claimed_by || pickup.safety_hold || pickup.verified_by_restaurant_at ||
-      pickup.handoff_from_uid || pickup.receiving_receipt) return false;
+      pickup.receiving_receipt) return false;
   const destination = pickup.destination_confirmation;
   const pickupBy = cutoffMillis(destination?.pickup_by ?? pickup.pickup_window_until);
   const arrivalBy = cutoffMillis(destination?.arrival_by);

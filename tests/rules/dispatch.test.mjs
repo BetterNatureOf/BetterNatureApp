@@ -402,6 +402,17 @@ describe('changes that invalidate offers', () => {
     assert.deepEqual(out.recipients, ['mid']);
     assert.match((await state()).generation, /^release_/);
   });
+
+  it('a handoff back to the queue reopens with a new generation that skips the volunteer who handed off', async () => {
+    await Promise.all([share('near', cellAt(0)), share('mid', cellAt(1))]);
+    await open();
+    await accept('near');
+    await D.onPickupChange(db, ref(), (await ref().get()).data(), { now: T0 + MIN, routing: noRoads });
+    await ref().update({ status: 'available', claimed_by: null, handoff_from_uid: 'near', handoff_at: Timestamp.fromMillis(T0 + 3 * MIN) });
+    const out = await D.onPickupChange(db, ref(), (await ref().get()).data(), { now: T0 + 3 * MIN, routing: noRoads });
+    assert.deepEqual(out.recipients, ['mid']);
+    assert.match((await state()).generation, /^handoff_/);
+  });
 });
 
 describe('after assignment', () => {
