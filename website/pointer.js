@@ -5,6 +5,9 @@
   const transparency = matchMedia('(prefers-reduced-transparency: reduce)');
   const contrast = matchMedia('(forced-colors: active)');
   const bubble = document.createElement('div');
+  const topLayer = typeof bubble.showPopover === 'function';
+  if (topLayer) bubble.popover = 'manual';
+  let layerHost = null;
   bubble.className = 'bn-pointer'; bubble.setAttribute('aria-hidden','true'); document.body.append(bubble);
   let frame = 0, point = null, visible = false, active = null, baseRect = null;
   const returns = new Map();
@@ -33,12 +36,20 @@
   }
   const enabled = () => fine.matches && !reduced.matches && !contrast.matches && !transparency.matches;
   const native = 'iframe';
-  function reset() { releaseControl(false); returns.forEach(animation => animation.cancel()); returns.clear(); visible = false; shape = null; lastFrame = 0; wasControl = false; document.documentElement.classList.remove('bn-pointer-on'); bubble.classList.remove('is-visible'); }
+  function reset() { if (topLayer && bubble.matches(':popover-open')) bubble.hidePopover(); layerHost = null; releaseControl(false); returns.forEach(animation => animation.cancel()); returns.clear(); visible = false; shape = null; lastFrame = 0; wasControl = false; document.documentElement.classList.remove('bn-pointer-on'); bubble.classList.remove('is-visible'); }
   function render(time = performance.now()) {
     frame = 0;
     if (!point || !enabled() || document.hidden) return reset();
     const target = document.elementFromPoint(point.x, point.y);
     if (!target || target.closest(native)) return reset();
+    // A body-level cursor sits behind modal dialogs. Keep this non-interactive
+    // overlay above the active dialog/popover without moving keyboard focus.
+    if (topLayer) {
+      const host = target.closest('dialog[open],[popover]:popover-open');
+      if (host !== layerHost && bubble.matches(':popover-open')) bubble.hidePopover();
+      if (!bubble.matches(':popover-open')) bubble.showPopover();
+      layerHost = host;
+    }
 
     let x = point.x - 9, y = point.y - 9, width = 18, height = 18, radius = 12;
     const control = target.closest('a, button, summary, [role="button"]');
@@ -104,7 +115,8 @@
   document.addEventListener('bn:reveal-frame', () => { if(point){if(frame)cancelAnimationFrame(frame);render();} });
   document.addEventListener('pointerdown', () => bubble.classList.add('is-pressed'));
   document.addEventListener('pointerup', () => bubble.classList.remove('is-pressed'));
-  document.addEventListener('keydown', () => { point = null; reset(); });
+  // Keyboard focus and the mouse pointer are independent. Typing or tabbing
+  // must not uncover the native I-beam beneath a stationary BN pointer.
   document.addEventListener('pointerleave', reset); addEventListener('blur', reset);
   addEventListener('scroll', () => { releaseControl(); if (visible && !frame) frame = requestAnimationFrame(render); }, {passive:true});
   document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });

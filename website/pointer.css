@@ -1,0 +1,25 @@
+/* Shared by every public page, including text fields and selectable copy. */
+.bn-pointer {
+  position:fixed; inset:auto; top:0; left:0; margin:0; padding:0; overflow:visible; z-index:2147483646; pointer-events:none;
+  opacity:0; border:1px solid transparent; box-shadow:none;
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+  transition:opacity 100ms ease,background-color 120ms ease,border-color 120ms ease!important;
+}
+.bn-pointer.is-visible,.bn-pointer.is-visible.is-control {
+  opacity:1!important;
+  border:1px solid color-mix(in srgb,var(--cursor-color) 65%,transparent)!important;
+  background:color-mix(in srgb,var(--cursor-color) 17%,transparent)!important;
+}
+.bn-pointer.is-visible.is-reveal { background:transparent!important; border-color:#ffffffa6!important; mix-blend-mode:difference; }
+.bn-pointer.is-pressed { filter:brightness(.8); }
+@media(hover:hover) and (pointer:fine) {
+  html.bn-pointer-on,html.bn-pointer-on :not(iframe),
+  html.bn-pointer-on :not(iframe)::before,html.bn-pointer-on :not(iframe)::after {
+    cursor:none!important;
+  }
+}
+/* Never hide a native pointer when the enhancement is unavailable. */
+@media(prefers-reduced-motion:reduce),(prefers-reduced-transparency:reduce),(forced-colors:active) {
+  .bn-pointer { display:none; }
+}
+@media print { .bn-pointer { display:none!important; } }
