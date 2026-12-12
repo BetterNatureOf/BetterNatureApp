@@ -12,10 +12,6 @@ Shared ledger for parallel work on BetterNatureApp. Each party updates its own r
 
 ## Active
 
-### Codex dual volunteer/partner account — 2026-12-12
-
-Branch `codex/volunteer-partner-workspaces`, isolated in website-motion; start `70c13a83`. Owns App.js, authStore, account workspace service/screen/header, signup intent surfaces, related approval/claim policy and tests. Root checkout’s uncommitted webapp alignment remains untouched.
-
 ### CI green — commit `0895319` (PR merge `cdc1d62`) — 2026-10-12
 
 ChatGPT independently verified GitHub Actions run [`38262575516`](https://github.com/BetterNatureOf/BetterNatureApp/actions/runs/38262575516) on tip commit `0895319` of `claude/c1-idempotent-completion` (CI tested PR merge commit `cdc1d62`):
@@ -854,6 +850,13 @@ The mock uses a minimal in-process Firestore shim (no Admin SDK transaction retr
 - A2 PR #2 merge is a prerequisite (C1 is based on the reviewed A2 tip `900970e`).
 
 ## Done
+
+### Codex dual volunteer/partner account — 2026-12-12
+
+Branch `codex/volunteer-partner-workspaces`; start `70c13a83`; implementation `efb76cf`; [draft PR #22](https://github.com/BetterNatureOf/BetterNatureApp/pull/22). No active file locks. Root checkout’s unrelated uncommitted app design changes remain untouched. Production is unchanged.
+
+One-account Both signup, add-organization/add-volunteer setup, view switching, transactional server enrollment, independent approval/eligibility gates, dual-role dispatch, and website entry link are implemented. Local validation: production web export; 11 website tests; 2 actual-store/client-gate tests; 246 Worker tests; 235 native Firestore file tests serialized; 47 focused native enrollment/dispatch tests; existing transition/release/delivery/A2 Storage/completion/client scripts; desktop/mobile real-app browser signup and enrollment. Default concurrent full runs hit the native emulator's existing two-runner dispatch transaction error; focused and serialized runs passed. Physical-device and production acceptance remain unperformed. Release backend/rules before client; see `docs/DUAL_ROLE_ACCOUNTS.md`.
+
 
 | Task | Owner | Branch | Files | Start → End | Tests |
 |------|-------|--------|-------|-------------|-------|
