@@ -11,5 +11,6 @@
 /signup         /#signup         302
 /map            /#bnmap          302
 
-/blog           /blog.html      302
-/journal        /blog.html      302
+# Pages serves blog.html at /blog and redirects /blog.html automatically.
+# Redirecting /blog back to /blog.html would create a canonicalization loop.
+/journal        /blog           302
