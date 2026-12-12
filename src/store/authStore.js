@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import workspaces from '../../functions/lib/accountWorkspaces';
 
 // Roles supported across the app:
 //   member            — regular volunteer
@@ -12,25 +13,43 @@ export const ROLES = {
   EXECUTIVE: 'executive',
 };
 
+function savedWorkspace(uid) {
+  try { return typeof window !== 'undefined' ? window.localStorage?.getItem(`bn.workspace.${uid}`) : null; } catch { return null; }
+}
+
 const useAuthStore = create((set) => ({
   user: null,
   session: null,
   isLoading: true,
   isAuthenticated: false,
   role: null,
+  workspace: null,
 
   setUser: (user) =>
-    set({
+    set((state) => ({
       user,
       isAuthenticated: !!user,
       role: user?.role || ROLES.MEMBER,
-    }),
+      workspace: user ? workspaces.workspaceFor(user, state.user?.id === user.id ? state.workspace : savedWorkspace(user.id)) : null,
+    })),
+  setWorkspace: (requested) => set(state => {
+    const workspace = workspaces.workspaceFor(state.user, requested);
+    try {
+      if (typeof window !== 'undefined' && state.user?.id) {
+        window.localStorage?.setItem(`bn.workspace.${state.user.id}`, workspace);
+        // Re-mounted navigators must read a route belonging to this view.
+        if (window.history?.replaceState && window.location) window.history.replaceState(null,'',`${window.location.pathname}${window.location.search}#/${workspace === 'partner' ? 'restaurant' : 'home'}`);
+      }
+    } catch {}
+    return {workspace};
+  }),
   setSession: (session) => set({ session }),
   setLoading: (isLoading) => set({ isLoading }),
   setRole: (role) =>
     set((state) => ({
       role,
       user: state.user ? { ...state.user, role } : state.user,
+      workspace: workspaces.workspaceFor(state.user ? {...state.user,role} : null,state.workspace),
     })),
   signOut: () => {
     // Wipe the persisted navigation state too — otherwise a freshly signed-out
@@ -40,7 +59,7 @@ const useAuthStore = create((set) => ({
         window.localStorage.removeItem('BN_NAV_STATE_v1');
       }
     } catch {}
-    set({ user: null, session: null, isAuthenticated: false, role: null });
+    set({ user: null, session: null, isAuthenticated: false, role: null, workspace: null });
   },
 }));
 

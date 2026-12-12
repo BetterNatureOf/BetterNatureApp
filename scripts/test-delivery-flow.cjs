@@ -65,6 +65,7 @@ function service(uid) {
     : async (...args) => { notices.push({ name, args }); return { queued: 1 }; } });
   const deps = { ...F, db: client(uid), auth: { currentUser: { uid } }, useMock: () => false,
     isFirebaseConfigured: true, pickupEligibility: eligibility,
+    accountWorkspaces: require('../functions/lib/accountWorkspaces'),
     rescueCell: cells.rescueCell, pickupDeadline: cells.pickupDeadline, firebaseApp: {},
     pickupChanged: () => {},
     respondToRescue: async (pickupId, response) => {

@@ -1,3 +1,4 @@
+const {canVolunteer} = require('./lib/accountWorkspaces');
 // Coordinator suggestions for one rescue: nearby, free, eligible
 // volunteers with an honest account of what is known about each trip.
 // Never claims or notifies anyone. Uses the shared cargo rules and,
@@ -56,7 +57,7 @@ async function suggest(db, data, uid, { now = Date.now(), routing = routingProvi
     if ([pickup.receiver_uid, pickup.restaurant_id, pickup.restaurant_user_id].includes(f.uid)) continue;
     const user = (await db.doc(`users/${f.uid}`).get()).data();
     if (!user || user.chapter_id !== pickup.chapter_id || !pickupEligible(user)) continue;
-    if (rolesOf(user).some((r) => ['restaurant', 'partner'].includes(r))) continue;
+    if (!canVolunteer(user)) continue;
     const busy = await db.collection('pickups').where('claimed_by', '==', f.uid)
       .where('status', 'in', ['claimed', 'enroute']).limit(1).get();
     if (!busy.empty) continue;

@@ -851,6 +851,13 @@ The mock uses a minimal in-process Firestore shim (no Admin SDK transaction retr
 
 ## Done
 
+### Codex dual volunteer/partner account — 2026-12-12
+
+Branch `codex/volunteer-partner-workspaces`; start `70c13a83`; implementation `efb76cf`; [draft PR #22](https://github.com/BetterNatureOf/BetterNatureApp/pull/22). No active file locks. Root checkout’s unrelated uncommitted app design changes remain untouched. Production is unchanged.
+
+One-account Both signup, add-organization/add-volunteer setup, view switching, transactional server enrollment, independent approval/eligibility gates, dual-role dispatch, and website entry link are implemented. Local validation: production web export; 11 website tests; 2 actual-store/client-gate tests; 246 Worker tests; 235 native Firestore file tests serialized; 47 focused native enrollment/dispatch tests; existing transition/release/delivery/A2 Storage/completion/client scripts; desktop/mobile real-app browser signup and enrollment. Default concurrent full runs hit the native emulator's existing two-runner dispatch transaction error; focused and serialized runs passed. Physical-device and production acceptance remain unperformed. Release backend/rules before client; see `docs/DUAL_ROLE_ACCOUNTS.md`.
+
+
 | Task | Owner | Branch | Files | Start → End | Tests |
 |------|-------|--------|-------|-------------|-------|
 | _(none yet)_ |  |  |  |  |  |

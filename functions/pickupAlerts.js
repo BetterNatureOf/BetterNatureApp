@@ -1,3 +1,4 @@
+const {canVolunteer} = require('./lib/accountWorkspaces');
 // Shared alert helpers used by sendPushOnNotification. Dispatch rounds
 // live in rescueDispatch.js.
 
@@ -22,7 +23,7 @@ function wantsPickupAlert(user, chapterId) {
   return user?.chapter_id === chapterId && !user.disabled && !user.deleted_at &&
     !['pending', 'rejected'].includes(user.member_status) && user.notif_pickup !== false &&
     user.verification_status === 'approved' && user.contract_volunteer_signed === true &&
-    ![user.role, ...(user.roles || [])].some((role) => ['restaurant', 'partner'].includes(role));
+    canVolunteer(user);
 }
 
 module.exports = { KIND, offerDeadline, offerIsOpen, wantsPickupAlert };

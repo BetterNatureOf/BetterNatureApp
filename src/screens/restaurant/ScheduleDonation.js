@@ -98,7 +98,7 @@ export default function ScheduleDonation({ navigation }) {
   }
 
   async function handlePost() {
-    if (!requireVerifiedId(user, navigation)) return;
+    if (!requireVerifiedId(user, navigation, {purpose: 'partner'})) return;
     // Photo used to be a hard gate — you couldn't post without
     // one. That blocked partners with a locked kitchen phone,
     // failed Storage uploads (before Storage was initialized), or

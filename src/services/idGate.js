@@ -8,6 +8,7 @@
 // through this gate.
 import { Platform } from 'react-native';
 import { confirm } from './ui';
+import workspaces from '../../functions/lib/accountWorkspaces';
 
 // The ID + waiver gate. A volunteer can claim a pickup only if:
 //   (a) they uploaded an ID AND it's been admin-approved
@@ -16,17 +17,9 @@ import { confirm } from './ui';
 // Restaurants and partners skip ID upload (vetted via business address
 // and EIN), but still need to sign the waiver if they're going to
 // physically handle food in any of the joint workflows.
-export function requireVerifiedId(user, navigation) {
-  // Restaurants / partners: no personal ID required, no waiver
-  // required (we cover them under the business agreement). Multi-
-  // role aware — a church with primary role 'member' and 'partner'
-  // in their supplemental roles[] should ALSO bypass, otherwise
-  // they get blocked from posting donations they're allowed to
-  // post.
-  if (user?.role === 'restaurant' || user?.role === 'partner') return true;
-  if (Array.isArray(user?.roles) && (
-       user.roles.includes('partner') || user.roles.includes('restaurant')
-     )) return true;
+export function requireVerifiedId(user, navigation, {purpose='volunteer'} = {}) {
+  const business = workspaces.rolesOf(user).some(r => ['restaurant','partner'].includes(r));
+  if (business && (purpose === 'partner' || !workspaces.canVolunteer(user))) return true;
 
   // G1 — the ONLY sufficient condition is
   // `verification_status === 'approved'`. The dashboard badge, the
@@ -97,14 +90,8 @@ export function requireVerifiedId(user, navigation) {
 // site). Currently unused but exposed so callers can opt out cleanly
 // instead of duplicating the logic.
 export function requireWaiverOnly(user, navigation) {
-  // Multi-role aware — matches requireVerifiedId above. A church with
-  // primary 'member' and supplemental 'partner' must bypass here too,
-  // else refactoring the fallthrough below would silently start
-  // blocking them.
-  if (user?.role === 'restaurant' || user?.role === 'partner') return true;
-  if (Array.isArray(user?.roles) && (
-       user.roles.includes('partner') || user.roles.includes('restaurant')
-     )) return true;
+  const business = workspaces.rolesOf(user).some(r => ['restaurant','partner'].includes(r));
+  if (business && !workspaces.canVolunteer(user)) return true;
   // G1 — same discipline as requireVerifiedId: approval is required
   // explicitly, no fallthrough on null/absent.
   if (user?.verification_status !== 'approved') return requireVerifiedId(user, navigation);

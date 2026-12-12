@@ -1,3 +1,4 @@
+const {canVolunteer} = require('./lib/accountWorkspaces');
 // Rescue dispatch: one exclusive volunteer offer at a time, bounded search
 // expansion when nobody can or will take it, recovery after a release, and
 // coordinator escalation before the usable window closes.
@@ -90,7 +91,7 @@ function currentGeneration(p) {
 
 function wantsAlert(user, pickup) {
   return !!user && user.chapter_id === pickup.chapter_id && user.notif_pickup !== false &&
-    pickupEligible(user) && !rolesOf(user).some((r) => ['restaurant', 'partner'].includes(r));
+    pickupEligible(user) && canVolunteer(user);
 }
 
 function roundGap(deadline, now, roundsLeft) {

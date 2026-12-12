@@ -199,3 +199,6 @@ exports.sendPushOnNotification = functions.firestore
 exports.recordPickupRelease = require('./recordPickupRelease').recordPickupRelease;
 
 exports.dispatchPickupTransition = require('./dispatchPickupTransition').dispatchPickupTransition;
+
+exports.enrollAccountWorkspace = functions.https.onCall((data, context) =>
+  require('./accountWorkspaces').enrollAccountWorkspace(admin.firestore(), data, context.auth?.uid));
