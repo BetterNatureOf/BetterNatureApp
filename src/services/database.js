@@ -24,6 +24,7 @@ import {
 import { auth, db, firebaseApp, isFirebaseConfigured } from '../config/firebase';
 import { serverFunction, pickupChanged } from './server';
 import pickupEligibility from '../../functions/lib/pickupEligibility';
+import accountWorkspaces from '../../functions/lib/accountWorkspaces';
 import {
   mockChapters,
   mockEvents,
@@ -1246,7 +1247,7 @@ function canTakeCustody(member, chapterId) {
   return chapterId && member.chapter_id === chapterId && !member.disabled && !member.deleted_at &&
     !['pending', 'rejected'].includes(member.member_status) &&
     member.verification_status === 'approved' && member.contract_volunteer_signed && member.driver_setup_complete === true &&
-    ![member.role, ...(member.roles || [])].some((role) => ['restaurant', 'partner'].includes(role));
+    accountWorkspaces.canVolunteer(member);
 }
 
 // Presidents can't list private profiles (A2), so the server returns the

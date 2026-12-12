@@ -30,6 +30,7 @@ const MODULES = {
   'pickupReceiving': () => require('../../../functions/pickupReceiving'),
   'custodyCandidates': () => require('../../../functions/custodyCandidates'),
   'impactReports': () => require('../../../functions/impactReports'),
+  'accountWorkspaces': () => require('../../../functions/accountWorkspaces'),
   'partnerRequests': () => require('../../../functions/partnerRequests'),
   'donationSchedules': () => require('../../../functions/donationSchedules'),
   'volunteerHistory': () => require('../../../functions/volunteerHistory'),
@@ -127,6 +128,7 @@ const isExecUser = (u) => !!u && !u.disabled && [u.role, ...(u.roles || [])].som
 // ── callables ────────────────────────────────────────────────────────────
 const asContext = (ctx) => ({ auth: ctx.uid ? { uid: ctx.uid, token: ctx.token || {} } : null });
 const CALLABLES = {
+  enrollAccountWorkspace: (db, d, c) => fn('accountWorkspaces').enrollAccountWorkspace(db, d, c.uid),
   respondToRescueOffer: (db, d, c) => fn('rescueOffers').respond(db, d, c.uid),
   suggestRescueVolunteers: (db, d, c) => fn('rescueSuggestions').suggest(db, d, c.uid),
   getRescueRoute: (db, d, c) => fn('rescueRoute').getRescueRoute(db, d, c.uid),

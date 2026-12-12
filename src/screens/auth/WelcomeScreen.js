@@ -119,6 +119,10 @@ export default function WelcomeScreen({ navigation }) {
         body="Restaurants and stores: post extra food and a vetted volunteer collects it."
         accent={{ bg: Colors.greenLight, fg: Colors.green }}
         onPress={() => navigation.navigate('RestaurantSignup')} />
+      <ChoiceCard icon="users" title="I want to do both"
+        body="Volunteer and manage your organization with one account."
+        accent={{ bg: Colors.greenLight, fg: Colors.green }}
+        onPress={() => navigation.navigate('SignupStep1', {intent:'both'})} />
       <View style={styles.signinRow}>
         <Text style={styles.signinText}>Already have an account?</Text>
         <Pressable onPress={() => navigation.navigate('Login')} accessibilityRole="link" accessibilityLabel="Sign in"

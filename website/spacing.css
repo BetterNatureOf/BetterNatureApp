@@ -204,3 +204,6 @@ header#nav.nav { gap:var(--space-xs); padding:var(--space-xs) var(--space-sm)!im
 @media(min-width:768px) {
   .hero.hero--quiet.hero--botanical[data-editorial] .hero__story.botanical { bottom:calc(-1 * var(--space-3xl)); }
 }
+
+.join__both { margin-top:var(--space-lg); font-size:15px; line-height:1.6; }
+.join__both a { display:inline-block; padding-block:var(--space-sm); color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:4px; }

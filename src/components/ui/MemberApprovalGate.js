@@ -3,7 +3,7 @@
 // restaurant approval flow.
 //
 // Bypass rules (gate is invisible if any are true):
-//   - user role isn't 'member' (execs, presidents, restaurants pass through)
+//   - the user holds an officer role (partner access is reviewed separately)
 //   - user.member_status === 'approved'
 //   - user.member_status is missing entirely (legacy accounts seeded
 //     before this gate existed are grandfathered in)
@@ -31,7 +31,6 @@ const ELEVATED_ROLES = [
   'executive', 'admin', 'super_admin',
   'chapter_president', 'chapter_pres', 'chapter_vp', 'chapter_treas',
   'chapter_vol_coord', 'chapter_sec',
-  'restaurant', 'partner',
 ];
 
 function shouldBypass(user) {

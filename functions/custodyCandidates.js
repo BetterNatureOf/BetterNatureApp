@@ -1,3 +1,4 @@
+const {canVolunteer} = require('./lib/accountWorkspaces');
 // Eligible volunteers a coordinator can hand a held, collected run to.
 // Presidents can't list private profiles under A2, so the custody picker
 // asks the server, which applies the same eligibility as the rules
@@ -6,13 +7,11 @@
 const { HttpsError } = require('firebase-functions/v1/https');
 const { canCoordinate } = require('./receivingSites');
 
-const rolesOf = (u) => [u?.role, ...(Array.isArray(u?.roles) ? u.roles : [])];
-
 function eligibleCustodian(u, chapterId) {
   return !!u && u.chapter_id === chapterId && !u.disabled && !u.deleted_at &&
     !['pending', 'rejected', 'disabled', 'suspended'].includes(u.member_status) &&
     u.verification_status === 'approved' && u.contract_volunteer_signed === true &&
-    u.driver_setup_complete === true && !rolesOf(u).some((r) => ['restaurant', 'partner'].includes(r));
+    u.driver_setup_complete === true && canVolunteer(u);
 }
 
 async function listCustodyCandidates(db, data, uid) {

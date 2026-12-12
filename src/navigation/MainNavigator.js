@@ -174,8 +174,6 @@ function HomeTab(props) {
   if (isFounderEmail(user?.email)) return <ExecutiveDashboard {...props} />;
   if (isExecRole(user)) return <ExecutiveDashboard {...props} />;
   if (isPresRole(user)) return <PresidentDashboard {...props} />;
-  const isPartnerPrimary = user?.role === 'restaurant';
-  if (isPartnerPrimary) return <RestDashboard {...props} />;
   return <DashboardScreen {...props} />;
 }
 

@@ -471,3 +471,17 @@ describe('capacity holds after the receiving deadline', () => {
     assert.deepEqual(await S.sweepReservations(db, { now: T0 + 212 * MIN }), { expired: 0, overdue: 0 });
   });
 });
+
+
+describe('dual-role volunteer dispatch', () => {
+  it('offers and assigns an approved volunteer even while their separate organization is pending', async () => {
+    await db.doc('users/near').update({roles:['partner'],restaurant_id:'other-org',restaurant_status:'pending'});
+    await share('near',cellAt(0));
+    const out=await open();assert.deepEqual(out.recipients,['near']);
+    await accept('near');assert.equal((await ref().get()).data().claimed_by,'near');
+  });
+  it('partner approval cannot put an unapproved volunteer into dispatch', async () => {
+    await db.doc('users/near').update({roles:['partner'],restaurant_status:'approved',member_status:'pending'});
+    await share('near',cellAt(0));await open();assert.deepEqual(await openOfferUids(),[]);
+  });
+});

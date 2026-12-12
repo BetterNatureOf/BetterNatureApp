@@ -135,7 +135,7 @@ export default function RestDashboard({ navigation }) {
     } finally { setVerifyingId(null); }
   }
   function goPost() {
-    if (!requireVerifiedId(user, navigation)) return;
+    if (!requireVerifiedId(user, navigation, {purpose: 'partner'})) return;
     if (!profileComplete) {
       notifyThen(
         'Finish your profile first',

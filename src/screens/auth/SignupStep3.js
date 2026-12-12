@@ -61,6 +61,7 @@ export default function SignupStep3({ navigation }) {
     setLoading(true);
     try {
       const authData = await signUp({
+        participationIntent: userData.participationIntent,
         email: userData.email,
         password: userData.password,
         name: userData.name,

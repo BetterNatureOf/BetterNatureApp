@@ -119,7 +119,7 @@ export async function emailAlreadyRegistered(email) {
   }
 }
 
-export async function signUp({ email, password, name, phone, city, state, country, zip, role, referralCode, dob, age_band, guardian_required, chapter_id, chapter_name }) {
+export async function signUp({ participationIntent, email, password, name, phone, city, state, country, zip, role, referralCode, dob, age_band, guardian_required, chapter_id, chapter_name }) {
   if (!isFirebaseConfigured) {
     const user = makeMockUser({ email, name, phone, city, zip, role });
     return { user, session: { user } };
@@ -144,6 +144,7 @@ export async function signUp({ email, password, name, phone, city, state, countr
     country: (country || 'USA').toUpperCase(),
     zip: zip || '',
     role: role || 'member',
+    participation_intent: participationIntent === 'both' ? 'both' : 'volunteer',
     // chapter_id picked in SignupStep2 → forwarded through
     // SignupStep3 → into signUp here. Old code hardcoded null and
     // silently dropped the chapter choice, so every new volunteer

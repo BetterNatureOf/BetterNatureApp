@@ -19,7 +19,7 @@ import { signUp, updateProfile } from '../../services/auth';
 import { notify, notifyThen } from '../../services/ui';
 import useAuthStore, { ROLES } from '../../store/authStore';
 import Screen from '../../components/ui/Screen';
-import { PARTNER_TYPES, isDualRolePartnerType } from '../../config/partnerTypes';
+import { PARTNER_TYPES } from '../../config/partnerTypes';
 
 export default function RestaurantSignup({ navigation }) {
   const setUser = useAuthStore((s) => s.setUser);
@@ -111,22 +111,11 @@ export default function RestaurantSignup({ navigation }) {
         chapter_name: chosen?.name || '',
       });
 
-      // 3) Mirror restaurant_id + restaurant_status + chapter_id on
-      //    the user doc so the dashboard gate + ScheduleDonation
-      //    flow can read them on login without a join.
-      //
-      //    For partner types that are almost always also volunteers
-      //    in the community sense (churches, gardens, schools, food
-      //    banks, other), also stamp roles:['member','partner'] so
-      //    the account can toggle between the volunteer view and the
-      //    donor portal without an exec having to manually promote
-      //    them via ManageMembers first. Pure businesses (a for-profit
-      //    restaurant, a hotel, a corporate kitchen) get partner-only.
+      // This form creates partner-only accounts. The explicit Both path
+      // starts with volunteer signup so member approval remains independent.
       if (uid) {
         try {
-          const supplementalRoles = isDualRolePartnerType(form.partner_type)
-            ? ['member', 'partner']
-            : [];
+          const supplementalRoles = [];
           await updateProfile(uid, {
             restaurant_id: created?.id || null,
             restaurant_status: 'pending',
@@ -177,6 +166,7 @@ export default function RestaurantSignup({ navigation }) {
         {/* Partner type — drives the labels every screen shows for
             this account after signup ("Church Dashboard" vs
             "Restaurant Dashboard" etc.). */}
+        <TouchableOpacity accessibilityRole="link" onPress={()=>navigation.navigate('SignupStep1',{intent:'both'})} style={{minHeight:44,paddingVertical:12}}><Text style={{color:Colors.green,fontWeight:'600'}}>Want to volunteer too? Create one account for both.</Text></TouchableOpacity>
         <Text style={styles.fieldLabel}>What kind of partner are you?</Text>
         <View style={styles.typeGrid}>
           {PARTNER_TYPES.map((t) => {

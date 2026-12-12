@@ -550,7 +550,9 @@ service cloud.firestore {
       let rs = u.get('roles', []);
       let officers = ['executive','admin','super_admin','chapter_president','chapter_pres',
         'chapter_vp','chapter_treas','chapter_vol_coord','chapter_sec'];
-      let business = u.get('role', 'member') in ['restaurant','partner'] || rs.hasAny(['restaurant','partner']);
+      let volunteer = u.get('role', 'member') == 'member' || rs.hasAny(['member'])
+        || u.get('role', 'member') in officers || rs.hasAny(officers);
+      let business = !volunteer && (u.get('role', 'member') in ['restaurant','partner'] || rs.hasAny(['restaurant','partner']));
       return isSignedIn() && u.get('disabled', false) == false
         && u.get('deleted', false) == false && u.get('deleted_at', null) == null
         && u.get('merged_into', null) == null
@@ -874,8 +876,8 @@ service cloud.firestore {
         && member.get('verification_status', null) == 'approved'
         && member.get('contract_volunteer_signed', false) == true
         && member.get('driver_setup_complete', false) == true
-        && !(member.get('role', null) in ['restaurant','partner'])
-        && !member.get('roles', []).hasAny(['restaurant','partner']);
+        && (member.get('role', null) in ['member','executive','admin','super_admin','chapter_president','chapter_pres','chapter_vp','chapter_treas','chapter_vol_coord','chapter_sec']
+          || member.get('roles', []).hasAny(['member','executive','admin','super_admin','chapter_president','chapter_pres','chapter_vp','chapter_treas','chapter_vol_coord','chapter_sec']));
     }
     // A coordinator records the physical handoff of a collected run
     // from a volunteer who cannot continue to another eligible

@@ -1,13 +1,15 @@
 import 'react-native-url-polyfill/auto';
 import React, { useState, useEffect, useCallback } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { Text, TextInput, StyleSheet, Platform } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Text, TextInput, StyleSheet, Platform, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import * as Font from 'expo-font';
 
 import AuthNavigator from './src/navigation/AuthNavigator';
 import MainNavigator from './src/navigation/MainNavigator';
 import RestaurantNavigator from './src/navigation/RestaurantNavigator';
+import AccountWorkspaceBar from './src/components/ui/AccountWorkspaceBar';
 import LoadingScreen from './src/screens/auth/LoadingScreen';
 import CompleteProfile from './src/screens/auth/CompleteProfile';
 import useAuthStore, { ROLES } from './src/store/authStore';
@@ -79,11 +81,11 @@ if (Platform.OS !== 'web') {
   })();
 }
 
-// Restaurants get their own dedicated portal (no member features).
+// The selected workspace chooses the portal; authorization stays on the account.
 // Members, chapter presidents, and executives all share MainNavigator —
 // presidents/execs see an extra "Manage" tab on top of every member feature.
-function rootForRole(role) {
-  if (role === ROLES.RESTAURANT) return <RestaurantNavigator />;
+function rootForRole(role, workspace) {
+  if (workspace === 'partner' || (!workspace && role === ROLES.RESTAURANT)) return <RestaurantNavigator />;
   return <MainNavigator />;
 }
 
@@ -107,7 +109,7 @@ export default function App() {
   // On web: poll /version.json + auto-reload when the build behind the
   // CDN has changed. Native is a no-op (handled by OTA elsewhere).
   useFreshAppVersion();
-  const { isAuthenticated, isLoading, setLoading, role, user } = useAuthStore();
+  const { isAuthenticated, isLoading, setLoading, role, user, workspace } = useAuthStore();
   // Google / Apple sign-in lands here without ever filling out the email
   // signup form, so we route them through CompleteProfile first.
   const needsProfile = isAuthenticated && user && user.profile_complete === false;
@@ -163,13 +165,16 @@ export default function App() {
   // Each branch gets its own NavigationContainer so linking re-reads the
   // URL when the signed-in app first appears; restore the link the page
   // was opened with (e.g. a rescue alert) before that happens.
-  const branch = !isAuthenticated ? 'auth' : needsProfile ? 'profile' : `app-${role || 'member'}`;
+  const branch = !isAuthenticated ? 'auth' : needsProfile ? 'profile' : `app-${workspace || role || 'member'}`;
   if (branch.startsWith('app-')) restoreBootDeepLink();
 
   return (
     <ErrorBoundary>
+      <SafeAreaProvider>
       <StatusBar style="dark" />
       <OfflineBanner />
+      <View style={{flex:1}}>
+      {isAuthenticated && !needsProfile ? <AccountWorkspaceBar /> : null}
       <NavigationContainer
         key={branch}
         linking={linking}
@@ -179,12 +184,14 @@ export default function App() {
           ? <AuthNavigator />
           : needsProfile
           ? <CompleteProfile />
-          : rootForRole(role)}
+          : rootForRole(role, workspace)}
       </NavigationContainer>
+      </View>
       {/* Native password modal host — subscribes to confirmWithPassword
           requests on Android (iOS uses Alert.prompt, web builds its
           own div modal). Renders nothing until a request arrives. */}
       <PasswordConfirmHost />
+      </SafeAreaProvider>
     </ErrorBoundary>
   );
 }

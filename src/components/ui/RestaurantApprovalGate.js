@@ -61,6 +61,7 @@ export default function RestaurantApprovalGate({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.restaurant_id]);
 
+  if (user?.disabled || user?.deleted || user?.deleted_at || user?.merged_into || ['disabled','suspended','deleted'].includes(user?.member_status)) return <View style={styles.container}><View style={styles.card}><Text style={styles.title}>Account unavailable</Text><Text style={styles.body}>Contact BetterNature for help with this account.</Text><Button title="Sign out" onPress={handleSignOut}/></View></View>;
   if (status === 'approved') return children;
 
   async function handleSignOut() {

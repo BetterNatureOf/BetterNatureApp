@@ -24,8 +24,9 @@ import CityStateAutocomplete from '../../components/ui/CityStateAutocomplete';
 import DatePicker from '../../components/ui/DatePicker';
 import { validateDob, dobToIso, ageBandFor, guardianRequired } from '../../services/ageBands';
 
-export default function SignupStep1({ navigation }) {
+export default function SignupStep1({ navigation, route }) {
   const { contentStyle } = useResponsiveLayout();
+  const [participationIntent,setParticipationIntent] = useState(route?.params?.intent === 'both' || getSignupDraft()?.participationIntent === 'both' ? 'both' : 'volunteer');
   const [checking, setChecking] = useState(false);
   // Coming back from step 2 keeps what was already typed.
   const saved = getSignupDraft() || {};
@@ -124,7 +125,7 @@ export default function SignupStep1({ navigation }) {
     // can persist both without recomputing. guardian_required drives
     // the pending guardian-consent step (Phase 2 scope).
     const payload = {
-      name, email, password, phone, city, state, country, zip,
+      name, email, password, phone, city, state, country, zip, participationIntent,
       dob: dobToIso(dob),
       age_band: ageBandFor(dob),
       guardian_required: guardianRequired(dob),
@@ -136,9 +137,13 @@ export default function SignupStep1({ navigation }) {
 
   return (
     <AuthScaffold title="Join BetterNature" subtitle="Tell us about yourself. It takes about three minutes."
-      step={1} steps={['About you', 'Your chapter', 'Verify your ID']} kicker="For volunteers" headline={'Rescue food.\nRestore nature.'}
+      step={1} steps={['About you', 'Your chapter', 'Verify your ID']} kicker={participationIntent==='both'?'Volunteer + partner':'For volunteers'} headline={'Rescue food.\nRestore nature.'}
       onBack={() => (navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Welcome'))}>
 
+        <View style={{flexDirection:'row',flexWrap:'wrap',gap:8,marginBottom:24}}>
+          {['volunteer','both'].map(intent=><TouchableOpacity key={intent} accessibilityRole="radio" {...(Platform.OS==='web'?{'aria-checked':participationIntent===intent}:{})} accessibilityState={{checked:participationIntent===intent}} onPress={()=>setParticipationIntent(intent)} style={{minHeight:44,padding:12,borderRadius:12,borderWidth:1,borderColor:Colors.green,backgroundColor:participationIntent===intent?Colors.greenLight:'transparent'}}><Text style={{color:Colors.green,fontWeight:'600'}}>{intent==='both'?'Volunteer + Partner':'Volunteer'}</Text></TouchableOpacity>)}
+        </View>
+        {participationIntent==='both'?<Text style={{color:Colors.green,marginBottom:16}}>Create your personal account first, then add your organization. Each is reviewed separately.</Text>:null}
         {banner ? (
           <View style={styles.banner}>
             <Text style={styles.bannerCode}>{banner.code}</Text>

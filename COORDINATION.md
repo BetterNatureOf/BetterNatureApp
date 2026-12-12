@@ -12,6 +12,10 @@ Shared ledger for parallel work on BetterNatureApp. Each party updates its own r
 
 ## Active
 
+### Codex dual volunteer/partner account — 2026-12-12
+
+Branch `codex/volunteer-partner-workspaces`, isolated in website-motion; start `70c13a83`. Owns App.js, authStore, account workspace service/screen/header, signup intent surfaces, related approval/claim policy and tests. Root checkout’s uncommitted webapp alignment remains untouched.
+
 ### CI green — commit `0895319` (PR merge `cdc1d62`) — 2026-10-12
 
 ChatGPT independently verified GitHub Actions run [`38262575516`](https://github.com/BetterNatureOf/BetterNatureApp/actions/runs/38262575516) on tip commit `0895319` of `claude/c1-idempotent-completion` (CI tested PR merge commit `cdc1d62`):
