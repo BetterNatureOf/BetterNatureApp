@@ -22,7 +22,8 @@
     "test:reveal-mask": "node scripts/verify-reveal-mask.cjs",
     "test:appearance-press": "node scripts/verify-appearance-press.cjs",
     "test:pointer-morph": "node scripts/verify-pointer-morph.cjs",
-    "test:spacing": "node scripts/verify-spacing.cjs"
+    "test:spacing": "node scripts/verify-spacing.cjs",
+    "test:text-pointer": "node scripts/verify-text-pointer.cjs"
   },
   "dependencies": {
     "animejs": "4.2.2",
