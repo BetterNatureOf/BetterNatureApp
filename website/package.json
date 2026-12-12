@@ -21,7 +21,8 @@
     "test:mobile-tactile": "node scripts/verify-mobile-tactile.cjs",
     "test:reveal-mask": "node scripts/verify-reveal-mask.cjs",
     "test:appearance-press": "node scripts/verify-appearance-press.cjs",
-    "test:pointer-morph": "node scripts/verify-pointer-morph.cjs"
+    "test:pointer-morph": "node scripts/verify-pointer-morph.cjs",
+    "test:spacing": "node scripts/verify-spacing.cjs"
   },
   "dependencies": {
     "animejs": "4.2.2",
